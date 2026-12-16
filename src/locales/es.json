@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Freddy Guerra | Desarrollador web",
-    "description": "Soy Freddy Guerra, desarrollador web en Merlo, Buenos Aires. Proyectos con Next.js, React y TypeScript, código y formas de contacto."
+    "description": "Freddy Guerra (@Nattitor), desarrollador web en Merlo, Buenos Aires. Aplicaciones y paneles con Next.js, React, TypeScript y Supabase."
   },
   "common": {
     "skipToContent": "Saltar al contenido",
@@ -9,84 +9,90 @@
   },
   "nav": {
     "label": "Navegación principal",
-    "home": "Inicio",
+    "homeLabel": "Ir al inicio",
     "projects": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
     "switchLanguage": "Switch to English"
   },
   "hero": {
-    "role": "Desarrollador web",
-    "location": "Merlo, Buenos Aires, Argentina",
+    "statement": "Desarrollador web en Buenos Aires. Construyo aplicaciones y paneles con React, Next.js, TypeScript y Supabase, cuidando tanto la arquitectura de datos como el detalle de cada interfaz.",
+    "location": "Merlo, Buenos Aires",
+    "timezone": "UTC−3",
     "availability": "Disponible para trabajo remoto",
-    "description": "Desarrollo interfaces web con React, Next.js y TypeScript. Aquí comparto mis proyectos, su código y lo que estoy construyendo.",
     "viewProjects": "Ver proyectos",
-    "contact": "Escríbeme"
+    "contact": "Contacto"
   },
   "projects": {
-    "sectionTitle": "Trabajo reciente",
     "heading": "Proyectos",
-    "description": "Aplicaciones publicadas y un vistazo a lo que viene.",
-    "filterLabel": "Filtrar proyectos",
-    "filters": {
-      "all": "Todos",
-      "published": "Publicados",
-      "development": "En desarrollo"
-    },
-    "published": "Publicado",
-    "development": "En desarrollo",
+    "description": "Aplicaciones publicadas con su código fuente abierto.",
     "liveDemo": "Abrir aplicación",
     "sourceCode": "Ver código",
-    "imageAlt": "Captura de {title}",
-    "results": "{count} proyectos",
-    "result": "1 proyecto",
-    "empty": "No hay proyectos en esta categoría.",
+    "imageAlt": "Captura de pantalla de {title}",
     "items": {
       "dashboard": {
         "title": "Nattitor Analytics Dashboard",
-        "category": "Panel de métricas",
-        "description": "Panel de analíticas con gráficos de métricas y una tabla con paginación del lado del servidor. Datos almacenados en Supabase."
+        "category": "Panel de analíticas B2B",
+        "description": "Panel de métricas financieras con series temporales en Recharts y tabla de transacciones con paginación del lado del servidor sobre Supabase.",
+        "highlights": [
+          "Consultas paginadas en servidor para evitar cargar miles de registros en el navegador",
+          "Visualización de ingresos mensuales, usuarios activos y transacciones\u00A0exitosas"
+        ]
       },
       "vellura": {
         "title": "Vellura",
-        "category": "Herramientas para postulaciones",
-        "description": "Espacio de trabajo para preparar cartas de presentación y pitches a partir del CV, guardar documentos y exportarlos a PDF.",
+        "category": "Espacio de trabajo para postulaciones",
+        "description": "Aplicación para redactar cartas de presentación y pitches a partir del CV, organizar versiones en borradores y exportar documentos en PDF.",
+        "highlights": [
+          "Persistencia de documentos por cuenta en Supabase con sesiones\u00A0autenticadas",
+          "Flujo de edición y exportación directa a PDF listo para enviar"
+        ],
         "note": "La aplicación requiere iniciar sesión."
-      },
-      "miru": {
-        "title": "Miru",
-        "category": "Próximo proyecto",
-        "description": "Estoy trabajando en Miru. Compartiré más detalles y el enlace cuando esté listo."
       }
     }
   },
-  "bento": {
-    "header": {
-      "sectionTitle": "Un poco sobre mí",
-      "heading": "Desarrollo desde Buenos Aires"
-    },
-    "bio": {
-      "title": "Soy Freddy, también conocido como Nattitor.",
-      "description": "Me interesa crear interfaces claras que funcionen bien en el día a día. Trabajo con React y TypeScript, y en mis proyectos conecto la interfaz con datos y servicios. Busco oportunidades de trabajo remoto y colaboración."
-    },
-    "location": { "localTime": "Hora local" },
-    "stack": {
-      "title": "Tecnologías",
-      "description": "Herramientas que uso en mis proyectos."
-    },
-    "contact": {
-      "letsTalk": "Hablemos",
-      "description": "Para propuestas de trabajo o para conversar sobre un proyecto, puedes escribirme por correo.",
-      "copy": "Copiar correo",
-      "copying": "Copiando…",
-      "copied": "Correo copiado.",
-      "error": "No se pudo copiar. Puedes seleccionar el correo o abrir tu aplicación de correo.",
-      "send": "Enviar correo"
-    },
-    "social": {
-      "connect": "También puedes encontrarme en",
-      "visit": "Ver perfil en {service}"
-    }
+  "about": {
+    "heading": "Sobre mí",
+    "lead": "Soy Freddy Guerra (@Nattitor), desarrollador web en Merlo, Buenos Aires.",
+    "body": "Trabajo entre el diseño de interfaz y la capa de datos: paso de la estructura en TypeScript y consultas en Supabase a componentes accesibles, responsivos y sin fricción. Busco incorporarme a un equipo remoto o colaborar en productos web donde la calidad de ejecución importe.",
+    "factsLabel": "Contexto profesional",
+    "facts": [
+      {
+        "label": "Ubicación y horario",
+        "value": "Merlo, Buenos Aires (UTC−3) · overlap diario con EE. UU. Este y mañanas de Europa"
+      },
+      {
+        "label": "Enfoque",
+        "value": "Interfaces web full-stack en React, Next.js y\u00A0TypeScript"
+      },
+      {
+        "label": "Idiomas",
+        "value": "Español (nativo) · English (lectura y comunicación escrita\u00A0técnica)"
+      }
+    ],
+    "stackHeading": "Herramientas en producción",
+    "stackGroups": [
+      {
+        "title": "Interfaz",
+        "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+      },
+      {
+        "title": "Datos y visualización",
+        "items": ["Supabase", "Recharts"]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contacto",
+    "description": "Si buscás sumar un desarrollador frontend o full-stack a tu equipo remoto, o querés conversar sobre un proyecto, escribime directo por correo.",
+    "copy": "Copiar correo",
+    "copying": "Copiando…",
+    "copied": "Correo copiado",
+    "copiedStatus": "Correo copiado al portapapeles.",
+    "error": "No se pudo copiar. Podés seleccionar la dirección o abrir tu app de correo.",
+    "send": "Enviar correo",
+    "socialHeading": "Perfiles",
+    "visit": "Ver perfil en {service}"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",

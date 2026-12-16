@@ -3,7 +3,7 @@ import Image from "next/image";
 // Original Vellura brand asset; this is not a screenshot of the application.
 export function ProjectCover() {
   return (
-    <div aria-hidden="true" className="project-cover project-cover-vellura">
+    <div aria-hidden="true" className="project-plate-inner project-cover-vellura">
       <Image
         src="/images/projects/vellura-logo.svg"
         alt=""

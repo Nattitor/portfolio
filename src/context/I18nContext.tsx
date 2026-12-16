@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { dictionaries, languageCookie, type Dictionary, type Language } from "@/lib/i18n";
 
 interface I18nContextValue {
@@ -17,7 +17,7 @@ export function I18nProvider({ children, initialLanguage }: {
 }) {
   const [language, setLanguage] = useState(initialLanguage);
 
-  function changeLanguage(nextLanguage: Language) {
+  const changeLanguage = useCallback((nextLanguage: Language) => {
     setLanguage(nextLanguage);
     document.documentElement.lang = nextLanguage;
     const { title, description } = dictionaries[nextLanguage].metadata;
@@ -30,10 +30,21 @@ export function I18nProvider({ children, initialLanguage }: {
     }
     document.querySelector('meta[property="og:locale"]')?.setAttribute("content", nextLanguage === "es" ? "es_AR" : "en_US");
     document.cookie = `${languageCookie}=${nextLanguage}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-  }
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", nextLanguage);
+      window.history.replaceState(null, "", url.toString());
+    }
+  }, []);
+
+  const value = useMemo<I18nContextValue>(
+    () => ({ language, setLanguage: changeLanguage, t: dictionaries[language] }),
+    [language, changeLanguage]
+  );
 
   return (
-    <I18nContext.Provider value={{ language, setLanguage: changeLanguage, t: dictionaries[language] }}>
+    <I18nContext.Provider value={value}>
       {children}
     </I18nContext.Provider>
   );

@@ -10,21 +10,35 @@ export function CopyEmailCard() {
   const { status, copyToClipboard } = useClipboard();
   const { email } = portfolioData.profile;
 
+  const copyLabel = status === "copying"
+    ? t.contact.copying
+    : status === "copied"
+      ? t.contact.copied
+      : t.contact.copy;
+
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="contact-panel">
-      <h3 id="contact-heading" className="font-display text-3xl font-medium tracking-tight text-paper">{t.bento.contact.letsTalk}</h3>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">{t.bento.contact.description}</p>
+    <div className="contact-primary">
+      <h2 id="contact-heading" className="section-heading">{t.contact.heading}</h2>
+      <p className="contact-description">{t.contact.description}</p>
       <p className="contact-email">{email}</p>
       <div className="contact-actions">
-        <button type="button" onClick={() => void copyToClipboard(email)} aria-disabled={status === "copying"} className="button-primary aria-disabled:cursor-wait aria-disabled:opacity-70" aria-label={t.bento.contact.copy}>
-          {status === "copied" ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />}
-          {status === "copying" ? t.bento.contact.copying : t.bento.contact.copy}
+        <button
+          type="button"
+          onClick={() => void copyToClipboard(email)}
+          aria-disabled={status === "copying"}
+          className="button-primary aria-disabled:cursor-wait aria-disabled:opacity-75"
+        >
+          {status === "copied" ? <Check aria-hidden="true" size={17} /> : <Copy aria-hidden="true" size={17} />}
+          <span>{copyLabel}</span>
         </button>
-        <a href={`mailto:${email}`} className="button-secondary"><Mail aria-hidden="true" size={18} />{t.bento.contact.send}</a>
+        <a href={`mailto:${email}`} className="button-secondary">
+          <Mail aria-hidden="true" size={17} />
+          <span>{t.contact.send}</span>
+        </a>
       </div>
-      <p role="status" aria-atomic="true" className="mt-4 min-h-6 text-sm leading-relaxed text-slate-300">
-        {status === "copied" ? t.bento.contact.copied : status === "error" ? t.bento.contact.error : ""}
+      <p role="status" aria-atomic="true" className="contact-status">
+        {status === "copied" ? t.contact.copiedStatus : status === "error" ? t.contact.error : ""}
       </p>
-    </section>
+    </div>
   );
 }

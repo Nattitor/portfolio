@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T03:00:00Z",
+  "title": "Design System: Freddy Guerra Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Architectural Mineral Paper",
+        "canonical": "#f6f7f8",
+        "tonalRamp": ["#202327", "#3a3f46", "#585f6a", "#78808e", "#9aa1ad", "#bcc2cb", "#dce0e5", "#f6f7f8"]
+      },
+      "paper-alt": {
+        "role": "neutral",
+        "displayName": "Cool Stone",
+        "canonical": "#eceef1",
+        "tonalRamp": ["#1f2227", "#383d46", "#565e6b", "#767f90", "#979fae", "#b8beca", "#d6dae1", "#eceef1"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Crisp Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#262626", "#454545", "#666666", "#888888", "#aaaaaa", "#cccccc", "#e8e8e8", "#ffffff"]
+      },
+      "plate-dark": {
+        "role": "neutral",
+        "displayName": "Archival Plate",
+        "canonical": "#16181d",
+        "tonalRamp": ["#16181d", "#242831", "#383e4c", "#4f576a", "#6b7488", "#8c94a6", "#b3b9c7", "#dde0e7"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Charcoal",
+        "canonical": "#14161a",
+        "tonalRamp": ["#14161a", "#23262d", "#373c46", "#4f5563", "#6b7282", "#8d93a1", "#b5b9c3", "#dfe1e6"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#3b4048",
+        "tonalRamp": ["#202328", "#30343b", "#3b4048", "#545b66", "#707885", "#9097a3", "#b6bcc4", "#dfe2e6"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#555b66",
+        "tonalRamp": ["#24272c", "#373b43", "#4a505a", "#555b66", "#747b87", "#949aa5", "#b9bec6", "#e2e4e8"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Rioplatense Terracotta",
+        "canonical": "#b33f24",
+        "tonalRamp": ["#44150b", "#6b2212", "#8f2f19", "#b33f24", "#cb5b40", "#dc816a", "#ecaf9f", "#f7dfd9"]
+      },
+      "accent-deep": {
+        "role": "primary",
+        "displayName": "Terracotta Deep",
+        "canonical": "#8f2f19",
+        "tonalRamp": ["#3a1108", "#5a1b0d", "#782614", "#8f2f19", "#b34830", "#cc705a", "#e4a393", "#f4d8d1"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "#d5d9e0",
+        "tonalRamp": ["#1f2329", "#373d48", "#535c6b", "#727c8f", "#929bad", "#b5bcc9", "#d5d9e0", "#ebeef2"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#848b96",
+        "tonalRamp": ["#23262b", "#393e46", "#545a65", "#717885", "#848b96", "#a4aab3", "#c8ccd3", "#eaecf0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name (Freddy Guerra)." },
+      "headline": { "displayName": "Headline", "purpose": "Primary section titles." },
+      "title": { "displayName": "Title", "purpose": "Project and subpanel titles, lead, and email." },
+      "subhead": { "displayName": "Subhead", "purpose": "Header wordmark, hero statement, and subpanel headings." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, actions, and fact values." },
+      "caption": { "displayName": "Caption", "purpose": "Navigation links, highlights, fact labels, and footer copy." },
+      "label": { "displayName": "Label", "purpose": "Stack chips and header handle." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-editorial", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single hero accent rule draw and subtle image plate scale on hover." },
+      { "name": "duration-ui", "value": "150ms ease", "purpose": "Color and border transitions on interactive buttons, links, and toggles." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md-editorial", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action control in Rioplatense terracotta.",
+      "html": "<button class=\"ds-btn-primary\">Ver proyectos</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-accent, #b33f24); border-radius: 6px; background: var(--color-accent, #b33f24); color: var(--color-surface, #ffffff); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-primary:hover { background: var(--color-accent-deep, #8f2f19); border-color: var(--color-accent-deep, #8f2f19); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary framed button on crisp mineral paper.",
+      "html": "<a href=\"#contact\" class=\"ds-btn-secondary\">Contacto</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-rule-strong, #848b96); border-radius: 6px; background: var(--color-surface, #ffffff); color: var(--color-ink, #14161a); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: var(--color-paper-alt, #eceef1); border-color: var(--color-ink, #14161a); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Nav Link",
+      "kind": "nav",
+      "refersTo": "header-nav-link",
+      "description": "Sticky editorial header section anchor with terracotta active indicator.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#projects\" class=\"ds-nav-link ds-nav-link-active\" aria-current=\"location\">Proyectos</a><a href=\"#about\" class=\"ds-nav-link\">Sobre mí</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 8px; background: var(--color-paper, #f6f7f8); padding: 6px; } .ds-nav-link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; padding: 0 10px; color: var(--color-ink-secondary, #3b4048); font-size: 0.875rem; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: color 150ms ease, border-color 150ms ease; } .ds-nav-link:hover, .ds-nav-link-active { color: var(--color-ink, #14161a); } .ds-nav-link-active { border-bottom-color: var(--color-accent, #b33f24); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tech Stack Chip",
+      "kind": "chip",
+      "description": "Compact monospace production tool label.",
+      "html": "<span class=\"ds-chip\">TypeScript</span>",
+      "css": ".ds-chip { display: inline-block; border: 1px solid var(--color-rule, #d5d9e0); border-radius: 4px; background: var(--color-surface, #ffffff); padding: 3.2px 8.8px; color: var(--color-ink-secondary, #3b4048); font-family: var(--font-mono, monospace); font-size: 0.8125rem; line-height: 1.4; }"
+    },
+    {
+      "name": "Project Specimen Plate",
+      "kind": "card",
+      "refersTo": "project-plate",
+      "description": "Cool stone outer mat framing a matte archival dark media plate.",
+      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-inner\">Project Media</div></div>",
+      "css": ".ds-plate { border: 1px solid var(--color-rule, #d5d9e0); border-radius: 10px; background: var(--color-paper-alt, #eceef1); padding: 12px; } .ds-plate-inner { border-radius: 6px; background: var(--color-plate-dark, #16181d); color: var(--color-surface, #ffffff); padding: 36px 24px; text-align: center; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Monograph",
+    "overview": "An uncluttered daylight editorial showcase grounded in crisp architectural mineral paper, deep charcoal ink, hairline rules, and a single Rioplatense terracotta accent. It rejects dark-mode SaaS template habits—no ambient radial glow blobs, no starfields, no floating bottom docks, no neon cyan gradients, and no decorative eyebrows above headings.\n\nAuthority comes from proportion, genuine project substance, and typographic contrast between an editorial display serif (Newsreader), a disciplined technical humanist sans (IBM Plex Sans), and restrained tabular monospace (IBM Plex Mono). One subtle terracotta horizontal rule draws across the hero divider on load when motion is allowed; everything else sits calm and tactile.",
+    "keyCharacteristics": [
+      "Crisp mineral paper ground (#f6f7f8) with pure white surface panels (#ffffff) and cool stone mats (#eceef1).",
+      "Strict 1px hairline structure (#d5d9e0 and #848b96) separating projects, metadata facts, and sections without drop shadows.",
+      "Persistent top header navigation with always-visible language control (ES / EN) and IntersectionObserver scroll-spy.",
+      "Flat matte dark archival backdrop (#16181d) reserved solely for framing dark UI screenshots and brand plates inside stone mats."
+    ],
+    "rules": [
+      { "name": "The One Terracotta Rule", "body": "Terracotta (#b33f24) signals primary actions, active location, and focus rings—never full-bleed backgrounds or decorative gradients.", "section": "colors" },
+      { "name": "The No-Halo Rule", "body": "Every surface uses solid colors and crisp 1px borders (#d5d9e0); radial gradients, colored glows, and frosted glass blur are banned.", "section": "colors" },
+      { "name": "The Bare Heading Rule", "body": "Headings (h1, h2, h3) stand alone without decorative kickers or eyebrows above them, balanced with text-wrap: balance.", "section": "typography" },
+      { "name": "The 13px Floor Rule", "body": "No visible UI text renders below 0.8125rem (13px) on any viewport, and primary navigation labels stay >=0.875rem (14px).", "section": "typography" },
+      { "name": "The Flat-Paper Rule", "body": "Zero box-shadows on cards, headers, or buttons; visual separation relies on background contrast and 1px borders.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep prefers-reduced-motion: reduce targeted to spatial transforms and the hero rule draw while preserving subtle 150ms color/border transitions.",
+      "Do frame dark project screenshots inside a flat matte #16181d plate at native aspect ratio (align-self: start) so no UI details clip or stretch.",
+      "Do sync accessible button labels with visible dynamic state (Copy email -> Copying… -> Email copied)."
+    ],
+    "donts": [
+      "Don't add eyebrows/kickers above headings, floating bottom pill docks, glowing cyan badges, starfield textures, or radial ambient glows.",
+      "Don't place mailto: or in-page anchor links under ArrowUpRight; reserve ArrowUpRight strictly for target=\"_blank\" external sites.",
+      "Don't render interactive controls or metadata labels smaller than 13px (0.8125rem)."
+    ]
+  }
+}

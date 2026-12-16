@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/context/I18nContext";
+import { portfolioData } from "@/constants/portfolioData";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" className={className} aria-hidden="true">
@@ -16,16 +17,16 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
 );
 
 const socials = [
-  { name: "GitHub", url: "https://github.com/Nattitor", icon: GithubIcon },
-  { name: "LinkedIn", url: "https://linkedin.com/in/Nattitor", icon: LinkedinIcon },
+  { name: "GitHub", url: portfolioData.profile.githubUrl, icon: GithubIcon },
+  { name: "LinkedIn", url: portfolioData.profile.linkedinUrl, icon: LinkedinIcon },
 ];
 
 export function SocialLinksCard() {
   const { t } = useI18n();
 
   return (
-    <section>
-      <h3 className="social-heading">{t.bento.social.connect}</h3>
+    <div className="contact-social">
+      <h3 className="social-heading">{t.contact.socialHeading}</h3>
       <div className="flex flex-col">
         {socials.map(({ name, url, icon: Icon }) => (
           <a
@@ -33,19 +34,19 @@ export function SocialLinksCard() {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${t.bento.social.visit.replace("{service}", name)} (${t.common.newTab})`}
+            aria-label={`${t.contact.visit.replace("{service}", name)} (${t.common.newTab})`}
             className="social-link"
           >
             <span className="flex items-center gap-3">
-              <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center">
+              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center">
                 <Icon className="h-5 w-5" />
               </span>
-              <span className="text-sm font-medium">{name}</span>
+              <span className="text-base font-medium">{name}</span>
             </span>
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-slate-400" strokeWidth={2} />
+            <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-ink-muted" strokeWidth={2} />
           </a>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

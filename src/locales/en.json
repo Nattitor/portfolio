@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Freddy Guerra | Web Developer",
-    "description": "I'm Freddy Guerra, a web developer based in Merlo, Buenos Aires. Explore my Next.js, React and TypeScript projects, source code and contact details."
+    "description": "Freddy Guerra (@Nattitor), web developer based in Merlo, Buenos Aires. Web apps and dashboards built with Next.js, React, TypeScript and Supabase."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -9,84 +9,90 @@
   },
   "nav": {
     "label": "Main navigation",
-    "home": "Home",
+    "homeLabel": "Go to top",
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
     "switchLanguage": "Cambiar a español"
   },
   "hero": {
-    "role": "Web developer",
-    "location": "Merlo, Buenos Aires, Argentina",
+    "statement": "Web developer based in Buenos Aires. I build data-backed applications and dashboards with React, Next.js, TypeScript, and Supabase—caring equally about data architecture and interface craft.",
+    "location": "Merlo, Buenos Aires",
+    "timezone": "UTC−3",
     "availability": "Available for remote work",
-    "description": "I build web interfaces with React, Next.js and TypeScript. Here you'll find my projects, their source code and what I'm working on next.",
     "viewProjects": "View projects",
-    "contact": "Get in touch"
+    "contact": "Contact"
   },
   "projects": {
-    "sectionTitle": "Recent work",
     "heading": "Projects",
-    "description": "Published applications and a look at what's next.",
-    "filterLabel": "Filter projects",
-    "filters": {
-      "all": "All",
-      "published": "Published",
-      "development": "In development"
-    },
-    "published": "Published",
-    "development": "In development",
+    "description": "Shipped web applications paired with their public source code.",
     "liveDemo": "Open application",
     "sourceCode": "View code",
     "imageAlt": "Screenshot of {title}",
-    "results": "{count} projects",
-    "result": "1 project",
-    "empty": "No projects in this category.",
     "items": {
       "dashboard": {
         "title": "Nattitor Analytics Dashboard",
-        "category": "Metrics dashboard",
-        "description": "An analytics dashboard with metric charts and a server-paginated table. Data is stored in Supabase."
+        "category": "B2B analytics dashboard",
+        "description": "Financial metrics panel with Recharts time-series views and a server-paginated transaction table backed by Supabase.",
+        "highlights": [
+          "Server-paginated queries so large transaction histories stay fast in the browser",
+          "Tracks monthly recurring revenue, active users, and successful transactions"
+        ]
       },
       "vellura": {
         "title": "Vellura",
-        "category": "Job application tools",
-        "description": "A workspace for preparing cover letters and pitches from a CV, saving documents and exporting them to PDF.",
+        "category": "Job application workspace",
+        "description": "Workspace for drafting tailored cover letters and pitches from a CV, saving drafts across sessions, and exporting documents to PDF.",
+        "highlights": [
+          "Authenticated user document persistence powered by Supabase",
+          "Structured editing workflow with direct PDF export"
+        ],
         "note": "The application requires sign-in."
-      },
-      "miru": {
-        "title": "Miru",
-        "category": "Coming next",
-        "description": "I'm working on Miru. I'll share more details and a link when it's ready."
       }
     }
   },
-  "bento": {
-    "header": {
-      "sectionTitle": "A little about me",
-      "heading": "Building from Buenos Aires"
-    },
-    "bio": {
-      "title": "I'm Freddy, also known as Nattitor.",
-      "description": "I like building clear interfaces that work well in everyday use. I work with React and TypeScript, connecting the interface to data and services in my projects. I'm looking for remote work and opportunities to collaborate."
-    },
-    "location": { "localTime": "Local time" },
-    "stack": {
-      "title": "Technologies",
-      "description": "Tools I use in my projects."
-    },
-    "contact": {
-      "letsTalk": "Let's talk",
-      "description": "For work opportunities or to discuss a project, you can reach me by email.",
-      "copy": "Copy email",
-      "copying": "Copying…",
-      "copied": "Email copied.",
-      "error": "Could not copy. Select the address or open your email app.",
-      "send": "Send email"
-    },
-    "social": {
-      "connect": "You can also find me on",
-      "visit": "View profile on {service}"
-    }
+  "about": {
+    "heading": "About",
+    "lead": "I'm Freddy Guerra (@Nattitor), a web developer in Merlo, Buenos Aires.",
+    "body": "My work bridges interface engineering and the data layer: from TypeScript structure and Supabase queries to accessible, responsive components. I'm looking to join a remote product team or collaborate on web applications where execution quality matters.",
+    "factsLabel": "Working context",
+    "facts": [
+      {
+        "label": "Location & overlap",
+        "value": "Merlo, Buenos Aires (UTC−3) · full daily overlap with US East and European mornings"
+      },
+      {
+        "label": "Focus",
+        "value": "Full-stack web interfaces with React, Next.js, and TypeScript"
+      },
+      {
+        "label": "Languages",
+        "value": "Spanish (native) · English (written technical communication)"
+      }
+    ],
+    "stackHeading": "Tools in production",
+    "stackGroups": [
+      {
+        "title": "Interface",
+        "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+      },
+      {
+        "title": "Data & charting",
+        "items": ["Supabase", "Recharts"]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "description": "If you're hiring a remote frontend or full-stack developer, or want to discuss a project, write to me directly.",
+    "copy": "Copy email",
+    "copying": "Copying…",
+    "copied": "Email copied",
+    "copiedStatus": "Email copied to clipboard.",
+    "error": "Could not copy. Select the address or open your email app.",
+    "send": "Send email",
+    "socialHeading": "Profiles",
+    "visit": "View profile on {service}"
   },
   "footer": {
     "rights": "All rights reserved.",
