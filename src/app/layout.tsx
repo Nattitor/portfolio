@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { Navbar } from "@/components/layout/Navbar";
+import { ConsoleEasterEgg } from "@/components/ui/ConsoleEasterEgg";
 import { I18nProvider } from "@/context/I18nContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { dictionaries, languageCookie, resolveLanguage } from "@/lib/i18n";
+import { resolveTheme, themeColors, themeCookie } from "@/lib/theme";
 import { portfolioData } from "@/constants/portfolioData";
 import "./globals.css";
 
@@ -32,6 +35,11 @@ async function getRequestLanguage() {
   if (explicit === "en" || explicit === "es") return explicit;
   const cookieStore = await cookies();
   return resolveLanguage(cookieStore.get(languageCookie)?.value);
+}
+
+async function getRequestTheme() {
+  const cookieStore = await cookies();
+  return resolveTheme(cookieStore.get(themeCookie)?.value);
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,16 +73,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: "#f6f7f8",
-  colorScheme: "light",
-  viewportFit: "cover",
-};
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await getRequestTheme();
+  return {
+    themeColor: themeColors[theme],
+    colorScheme: theme,
+    viewportFit: "cover",
+  };
+}
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const headerStore = await headers();
   const nonce = headerStore.get("x-nonce") ?? undefined;
   const language = await getRequestLanguage();
+  const theme = await getRequestTheme();
 
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -94,6 +106,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html
       lang={language}
+      data-theme={theme}
+      suppressHydrationWarning
       className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="font-body antialiased">
@@ -102,10 +116,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           nonce={nonce}
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
-        <I18nProvider initialLanguage={language}>
-          <Navbar />
-          {children}
-        </I18nProvider>
+        <ThemeProvider initialTheme={theme}>
+          <I18nProvider initialLanguage={language}>
+            <ConsoleEasterEgg />
+            <Navbar />
+            {children}
+          </I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

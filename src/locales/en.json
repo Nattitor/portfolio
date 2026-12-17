@@ -13,7 +13,10 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact",
-    "switchLanguage": "Cambiar a español"
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "switchToEnglish": "Switch to English",
+    "switchToSpanish": "Cambiar a español"
   },
   "hero": {
     "statement": "Web developer based in Buenos Aires. I build data-backed applications and dashboards with React, Next.js, TypeScript, and Supabase—caring equally about data architecture and interface craft.",

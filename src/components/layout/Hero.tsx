@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowDown, Mail, MapPin } from "lucide-react";
+import { LyraMark } from "@/components/ui/LyraMark";
+import { portfolioData } from "@/constants/portfolioData";
 import { useI18n } from "@/context/I18nContext";
 
 export function Hero() {
@@ -11,21 +13,20 @@ export function Hero() {
       <div className="hero-grid">
         <div className="hero-identity">
           <h1 id="home-heading" className="hero-name">
-            Freddy Guerra
+            {portfolioData.profile.name}
           </h1>
-          <p className="hero-meta">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin aria-hidden="true" size={16} className="shrink-0 text-accent" />
+          <div className="hero-meta">
+            <span className="hero-meta-place">
+              <MapPin aria-hidden="true" size={16} className="shrink-0 hero-meta-icon" />
               <span>{t.hero.location}</span>
+              <span className="hero-timezone font-mono">{t.hero.timezone}</span>
             </span>
-            <span aria-hidden="true" className="meta-separator">·</span>
-            <span className="font-mono text-ink-secondary">{t.hero.timezone}</span>
-            <span aria-hidden="true" className="meta-separator">·</span>
+            <span aria-hidden="true" className="hero-meta-divider" />
             <span className="hero-availability">
               <span aria-hidden="true" className="availability-mark" />
               <span>{t.hero.availability}</span>
             </span>
-          </p>
+          </div>
         </div>
 
         <div className="hero-lead-col">
@@ -37,14 +38,21 @@ export function Hero() {
             </a>
             <a href="#contact" className="button-secondary">
               <span>{t.hero.contact}</span>
-              <ArrowDown aria-hidden="true" size={17} />
+              <Mail aria-hidden="true" size={17} />
             </a>
           </div>
         </div>
       </div>
 
-      <div aria-hidden="true" className="hero-divider">
-        <span className="hero-divider-accent" />
+      <div className="hero-divider-row">
+        <div aria-hidden="true" className="hero-divider-track">
+          <div className="hero-divider">
+            <span className="hero-divider-accent" />
+            <span className="hero-shooting-star" />
+          </div>
+          <span className="hero-meridian-tick" />
+        </div>
+        <LyraMark className="hero-lyra-mark" />
       </div>
     </section>
   );

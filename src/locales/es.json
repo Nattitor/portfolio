@@ -13,7 +13,10 @@
     "projects": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
-    "switchLanguage": "Switch to English"
+    "switchToDark": "Activar tema oscuro",
+    "switchToLight": "Activar tema claro",
+    "switchToEnglish": "Switch to English",
+    "switchToSpanish": "Cambiar a español"
   },
   "hero": {
     "statement": "Desarrollador web en Buenos Aires. Construyo aplicaciones y paneles con React, Next.js, TypeScript y Supabase, cuidando tanto la arquitectura de datos como el detalle de cada interfaz.",
