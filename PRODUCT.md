@@ -25,7 +25,7 @@ Bilingual Spanish/English single-page showcase (`/` defaults to Spanish; `/?lang
 ## Capabilities and Constraints
 
 - Dynamic SSR with per-request cryptographic nonce CSP (`src/proxy.ts`) and strict security headers (`next.config.ts`).
-- Bilingual UI (`es` and `en`) with cookie persistence and URL query override (`?lang=en` / `?lang=es`).
+- Bilingual UI (`es` and `en`) with cookie persistence and URL query override (`?lang=en` / `?lang=es`), paired with a Light/Dark theme switcher persisted via `portfolio-theme` SSR cookie (zero flash).
 - WCAG 2.1 AA accessibility compliance, keyboard navigation, `prefers-reduced-motion` support, `forced-colors` support, and `>=44px` touch targets.
 - Zero external analytics, trackers, or third-party scripts.
 - Explicitly deferred / undecided product items: custom domain email (using `Ryufg.100@gmail.com` for now), downloadable PDF CV (not yet supplied), and `Miru` (omitted until a real public artifact exists).
@@ -33,6 +33,7 @@ Bilingual Spanish/English single-page showcase (`/` defaults to Spanish; `/?lang
 ## Brand Commitments
 
 - Primary identity: **Freddy Guerra**, developer handle **@Nattitor** (GitHub and LinkedIn).
+- Aesthetic homage to **Admire Vega** (*Uma Musume: Pretty Derby* / `α Lyrae`): Vega Blue (`#3865a1` / `#7aa0cf`) and Ribbon/Star Gold (`#8a651f` / `#c8a45e`) accents, stepped Starry Nocturne bands (`#131525` closing in Light; `#0e111f → #15192b → #090b15` in Dark) and `#131525` archival plates, a discreet hairline Lyra asterism featuring the `ε Lyrae` twin pair, a single-pass "Like a Shooting Star" hero rule, an `α Lyrae` footer colophon, and a developer console signature—keeping verified engineering work primary.
 - `Vellura` displays its original local mark (`public/images/projects/vellura-logo.svg`) rather than an interface screenshot, and clearly states that the live app requires sign-in.
 - `Nattitor Analytics Dashboard` presents its real dashboard screenshot (`public/images/projects/nattitor-dashboard.webp`).
 

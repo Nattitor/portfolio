@@ -1,20 +1,20 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T03:00:00Z",
+  "generatedAt": "2026-12-16T04:00:00Z",
   "title": "Design System: Freddy Guerra Portfolio",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Architectural Mineral Paper",
-        "canonical": "#f6f7f8",
-        "tonalRamp": ["#202327", "#3a3f46", "#585f6a", "#78808e", "#9aa1ad", "#bcc2cb", "#dce0e5", "#f6f7f8"]
+        "displayName": "Observatory Mineral Paper",
+        "canonical": "#f6f7fa",
+        "tonalRamp": ["#1f222a", "#383d4a", "#565e70", "#768096", "#97a0b3", "#b8c0cf", "#dce1eb", "#f6f7fa"]
       },
       "paper-alt": {
         "role": "neutral",
-        "displayName": "Cool Stone",
-        "canonical": "#eceef1",
-        "tonalRamp": ["#1f2227", "#383d46", "#565e6b", "#767f90", "#979fae", "#b8beca", "#d6dae1", "#eceef1"]
+        "displayName": "Twilight Stone",
+        "canonical": "#eceff5",
+        "tonalRamp": ["#1d212b", "#353c4d", "#515a70", "#717c96", "#919bb3", "#b4bcd0", "#d4dae6", "#eceff5"]
       },
       "surface": {
         "role": "neutral",
@@ -24,65 +24,162 @@
       },
       "plate-dark": {
         "role": "neutral",
-        "displayName": "Archival Plate",
-        "canonical": "#16181d",
-        "tonalRamp": ["#16181d", "#242831", "#383e4c", "#4f576a", "#6b7488", "#8c94a6", "#b3b9c7", "#dde0e7"]
+        "displayName": "Starry Nocturne Plate",
+        "canonical": "#131525",
+        "tonalRamp": ["#131525", "#1a1e33", "#20243d", "#2a304d", "#556085", "#8b95bf", "#b4bcd9", "#dde1ef"]
+      },
+      "night-canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "canonical": "#0e111f",
+        "tonalRamp": ["#090b15", "#0e111f", "#15192b", "#1c2138", "#2a304d", "#556085", "#8b95bf", "#d6dce8"]
+      },
+      "night-band": {
+        "role": "neutral",
+        "displayName": "Night Band",
+        "canonical": "#15192b",
+        "tonalRamp": ["#090b15", "#0e111f", "#15192b", "#1c2138", "#2a304d", "#556085", "#8b95bf", "#d6dce8"]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#1c2138",
+        "tonalRamp": ["#0e111f", "#15192b", "#1c2138", "#2a304d", "#404970", "#667199", "#9aa4c2", "#d6dce8"]
+      },
+      "night-closing": {
+        "role": "neutral",
+        "displayName": "Night Closing",
+        "canonical": "#090b15",
+        "tonalRamp": ["#05060d", "#090b15", "#131525", "#1a1e33", "#2a304d", "#556085", "#8b95bf", "#d6dce8"]
+      },
+      "nocturne-surface": {
+        "role": "neutral",
+        "displayName": "Nocturne Surface",
+        "canonical": "#1a1e33",
+        "tonalRamp": ["#131525", "#1a1e33", "#252b47", "#363e63", "#505a85", "#727ca8", "#9ea7c9", "#cfd5e8"]
+      },
+      "nocturne-rule": {
+        "role": "neutral",
+        "displayName": "Nocturne Rule",
+        "canonical": "#2a304d",
+        "tonalRamp": ["#141726", "#1f243b", "#2a304d", "#3d466e", "#586391", "#7b86b0", "#a6afc9", "#d4d9e8"]
+      },
+      "nocturne-rule-strong": {
+        "role": "neutral",
+        "displayName": "Nocturne Rule Strong",
+        "canonical": "#556085",
+        "tonalRamp": ["#191c29", "#2b3045", "#3f4763", "#556085", "#737ea3", "#97a0bd", "#bcc3d6", "#e0e3ed"]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink Charcoal",
-        "canonical": "#14161a",
-        "tonalRamp": ["#14161a", "#23262d", "#373c46", "#4f5563", "#6b7282", "#8d93a1", "#b5b9c3", "#dfe1e6"]
+        "displayName": "Nocturne Ink",
+        "canonical": "#121521",
+        "tonalRamp": ["#121521", "#202536", "#343b52", "#4c5470", "#68708f", "#8a92ad", "#b3b9cc", "#dee1ea"]
       },
       "ink-secondary": {
         "role": "neutral",
         "displayName": "Ink Secondary",
-        "canonical": "#3b4048",
-        "tonalRamp": ["#202328", "#30343b", "#3b4048", "#545b66", "#707885", "#9097a3", "#b6bcc4", "#dfe2e6"]
+        "canonical": "#383f4d",
+        "tonalRamp": ["#1e222b", "#2c313d", "#383f4d", "#535b6d", "#6e778c", "#8e96a8", "#b4bac6", "#dde0e6"]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
-        "canonical": "#555b66",
-        "tonalRamp": ["#24272c", "#373b43", "#4a505a", "#555b66", "#747b87", "#949aa5", "#b9bec6", "#e2e4e8"]
+        "canonical": "#535b6b",
+        "tonalRamp": ["#22262e", "#353a46", "#464d5c", "#535b6b", "#71798b", "#9199a8", "#b7bdc7", "#e0e3e8"]
+      },
+      "starlight": {
+        "role": "neutral",
+        "displayName": "Starlight",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1b2033", "#363e59", "#545e7d", "#7480a1", "#96a1bd", "#bac2d6", "#dee3ed", "#ffffff"]
+      },
+      "starlight-secondary": {
+        "role": "neutral",
+        "displayName": "Starlight Secondary",
+        "canonical": "#d6dce8",
+        "tonalRamp": ["#1d222e", "#333c4f", "#4c5770", "#687594", "#8894b0", "#abb4c9", "#d6dce8", "#eef1f7"]
+      },
+      "starlight-muted": {
+        "role": "neutral",
+        "displayName": "Starlight Muted",
+        "canonical": "#a5b0c6",
+        "tonalRamp": ["#1b202b", "#30384a", "#475269", "#63708c", "#828fab", "#a5b0c6", "#c7cfe0", "#e8ecf4"]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Rioplatense Terracotta",
-        "canonical": "#b33f24",
-        "tonalRamp": ["#44150b", "#6b2212", "#8f2f19", "#b33f24", "#cb5b40", "#dc816a", "#ecaf9f", "#f7dfd9"]
+        "displayName": "Vega Blue",
+        "canonical": "#3865a1",
+        "tonalRamp": ["#132640", "#1f3c63", "#2b5082", "#3865a1", "#5480ba", "#7aa0cf", "#a8c2e3", "#d9e6f5"]
       },
       "accent-deep": {
         "role": "primary",
-        "displayName": "Terracotta Deep",
-        "canonical": "#8f2f19",
-        "tonalRamp": ["#3a1108", "#5a1b0d", "#782614", "#8f2f19", "#b34830", "#cc705a", "#e4a393", "#f4d8d1"]
+        "displayName": "Vega Race Deep",
+        "canonical": "#24497d",
+        "tonalRamp": ["#0d1d33", "#172f52", "#1e3c68", "#24497d", "#3d669e", "#6389bd", "#95b2d9", "#ceddf0"]
+      },
+      "vega-starlight": {
+        "role": "primary",
+        "displayName": "Vega Starlight",
+        "canonical": "#7aa0cf",
+        "tonalRamp": ["#15273d", "#244063", "#365c8a", "#4c78ad", "#7aa0cf", "#9ab9de", "#bfd4ed", "#e4edf7"]
+      },
+      "vega-starlight-hover": {
+        "role": "primary",
+        "displayName": "Vega Starlight Hover",
+        "canonical": "#9ab9de",
+        "tonalRamp": ["#15273d", "#244063", "#365c8a", "#4c78ad", "#7aa0cf", "#9ab9de", "#bfd4ed", "#e4edf7"]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Ribbon Gold Editorial",
+        "canonical": "#8a651f",
+        "tonalRamp": ["#33240a", "#523b12", "#6e5018", "#8a651f", "#ab8335", "#c7a359", "#dec58e", "#f2e7cc"]
+      },
+      "gold-plate": {
+        "role": "secondary",
+        "displayName": "Star Gold Plate",
+        "canonical": "#c8a45e",
+        "tonalRamp": ["#3b2e16", "#5c4824", "#7e6333", "#a28146", "#c8a45e", "#d6ba82", "#e4d0a8", "#f3ead6"]
+      },
+      "gold-plate-hover": {
+        "role": "secondary",
+        "displayName": "Star Gold Hover",
+        "canonical": "#d6ba82",
+        "tonalRamp": ["#3d3018", "#5e4b28", "#806739", "#a3854d", "#c7a565", "#d6ba82", "#e6d2aa", "#f5ecda"]
+      },
+      "error-dark": {
+        "role": "semantic",
+        "displayName": "Error Dark",
+        "canonical": "#f2a1a1",
+        "tonalRamp": ["#471a1a", "#6e2a2a", "#943d3d", "#b85656", "#d97878", "#f2a1a1", "#f7c6c6", "#fce8e8"]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Paper Rule",
-        "canonical": "#d5d9e0",
-        "tonalRamp": ["#1f2329", "#373d48", "#535c6b", "#727c8f", "#929bad", "#b5bcc9", "#d5d9e0", "#ebeef2"]
+        "displayName": "Cartographic Rule",
+        "canonical": "#d5dae5",
+        "tonalRamp": ["#1d212b", "#353c4d", "#515a70", "#717c96", "#919bb3", "#b4bcd0", "#d5dae5", "#eceff5"]
       },
       "rule-strong": {
         "role": "neutral",
         "displayName": "Rule Strong",
-        "canonical": "#848b96",
-        "tonalRamp": ["#23262b", "#393e46", "#545a65", "#717885", "#848b96", "#a4aab3", "#c8ccd3", "#eaecf0"]
+        "canonical": "#818999",
+        "tonalRamp": ["#21242b", "#363b46", "#4f5666", "#6b7385", "#818999", "#a1a8b5", "#c6cbd4", "#e9ebef"]
       }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Hero name (Freddy Guerra)." },
       "headline": { "displayName": "Headline", "purpose": "Primary section titles." },
-      "title": { "displayName": "Title", "purpose": "Project and subpanel titles, lead, and email." },
+      "title": { "displayName": "Title", "purpose": "Project titles and About lead statement." },
+      "email": { "displayName": "Email Mono", "purpose": "Direct contact email address inside Starry Nocturne block." },
       "subhead": { "displayName": "Subhead", "purpose": "Header wordmark, hero statement, and subpanel headings." },
       "body": { "displayName": "Body", "purpose": "Descriptions, actions, and fact values." },
       "caption": { "displayName": "Caption", "purpose": "Navigation links, highlights, fact labels, and footer copy." },
-      "label": { "displayName": "Label", "purpose": "Stack chips and header handle." }
+      "label": { "displayName": "Label", "purpose": "Stack chips (<=4), header handle, Lyra readout, and α Lyrae colophon." }
     },
     "shadows": [],
     "motion": [
-      { "name": "ease-editorial", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single hero accent rule draw and subtle image plate scale on hover." },
+      { "name": "ease-editorial", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Single hero accent rule draw, single shooting-star pass, and subtle image plate scale on hover." },
       { "name": "duration-ui", "value": "150ms ease", "purpose": "Color and border transitions on interactive buttons, links, and toggles." }
     ],
     "breakpoints": [
@@ -95,67 +192,79 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Primary action control in Rioplatense terracotta.",
+      "description": "Primary daylight action control in Vega Blue.",
       "html": "<button class=\"ds-btn-primary\">Ver proyectos</button>",
-      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-accent, #b33f24); border-radius: 6px; background: var(--color-accent, #b33f24); color: var(--color-surface, #ffffff); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-primary:hover { background: var(--color-accent-deep, #8f2f19); border-color: var(--color-accent-deep, #8f2f19); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-accent, #3865a1); border-radius: 6px; background: var(--color-accent, #3865a1); color: var(--color-surface, #ffffff); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-primary:hover { background: var(--color-accent-deep, #24497d); border-color: var(--color-accent-deep, #24497d); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #3865a1); outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary framed button on crisp mineral paper.",
-      "html": "<a href=\"#contact\" class=\"ds-btn-secondary\">Contacto</a>",
-      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-rule-strong, #848b96); border-radius: 6px; background: var(--color-surface, #ffffff); color: var(--color-ink, #14161a); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: var(--color-paper-alt, #eceef1); border-color: var(--color-ink, #14161a); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+      "description": "Secondary framed button on observatory mineral paper.",
+      "html": "<a href=\"https://github.com/Nattitor\" class=\"ds-btn-secondary\">GitHub</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-rule-strong, #818999); border-radius: 6px; background: var(--color-surface, #ffffff); color: var(--color-ink, #121521); padding: 10.4px 20px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { background: var(--color-paper-alt, #eceff5); border-color: var(--color-ink, #121521); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-accent, #3865a1); outline-offset: 3px; }"
+    },
+    {
+      "name": "Nocturne Gold Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Primary action control inside the Starry Nocturne closing folio.",
+      "html": "<button class=\"ds-btn-gold\">Copiar correo</button>",
+      "css": ".ds-btn-gold { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-gold-plate, #c8a45e); border-radius: 6px; background: var(--color-gold-plate, #c8a45e); color: var(--color-ink, #121521); padding: 10.4px 20px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-btn-gold:hover { background: var(--color-gold-plate-hover, #d6ba82); border-color: var(--color-gold-plate-hover, #d6ba82); }"
     },
     {
       "name": "Header Nav Link",
       "kind": "nav",
       "refersTo": "header-nav-link",
-      "description": "Sticky editorial header section anchor with terracotta active indicator.",
+      "description": "Sticky editorial header section anchor with Vega Blue active indicator.",
       "html": "<nav class=\"ds-nav\"><a href=\"#projects\" class=\"ds-nav-link ds-nav-link-active\" aria-current=\"location\">Proyectos</a><a href=\"#about\" class=\"ds-nav-link\">Sobre mí</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 8px; background: var(--color-paper, #f6f7f8); padding: 6px; } .ds-nav-link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; padding: 0 10px; color: var(--color-ink-secondary, #3b4048); font-size: 0.875rem; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: color 150ms ease, border-color 150ms ease; } .ds-nav-link:hover, .ds-nav-link-active { color: var(--color-ink, #14161a); } .ds-nav-link-active { border-bottom-color: var(--color-accent, #b33f24); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-accent, #b33f24); outline-offset: 3px; }"
+      "css": ".ds-nav { display: flex; gap: 8px; background: var(--color-paper, #f6f7fa); padding: 6px; } .ds-nav-link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; padding: 0 10px; color: var(--color-ink-secondary, #383f4d); font-size: 0.875rem; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: color 150ms ease, border-color 150ms ease; } .ds-nav-link:hover, .ds-nav-link-active { color: var(--color-ink, #121521); } .ds-nav-link-active { border-bottom-color: var(--color-accent, #3865a1); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-accent, #3865a1); outline-offset: 3px; }"
     },
     {
       "name": "Tech Stack Chip",
       "kind": "chip",
-      "description": "Compact monospace production tool label.",
+      "description": "Compact monospace production tool label (max 4 per project).",
       "html": "<span class=\"ds-chip\">TypeScript</span>",
-      "css": ".ds-chip { display: inline-block; border: 1px solid var(--color-rule, #d5d9e0); border-radius: 4px; background: var(--color-surface, #ffffff); padding: 3.2px 8.8px; color: var(--color-ink-secondary, #3b4048); font-family: var(--font-mono, monospace); font-size: 0.8125rem; line-height: 1.4; }"
+      "css": ".ds-chip { display: inline-block; border: 1px solid var(--color-rule, #d5dae5); border-radius: 4px; background: var(--color-surface, #ffffff); padding: 3.2px 8.8px; color: var(--color-ink-secondary, #383f4d); font-family: var(--font-mono, monospace); font-size: 0.8125rem; line-height: 1.4; }"
     },
     {
       "name": "Project Specimen Plate",
       "kind": "card",
       "refersTo": "project-plate",
-      "description": "Cool stone outer mat framing a matte archival dark media plate.",
-      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-inner\">Project Media</div></div>",
-      "css": ".ds-plate { border: 1px solid var(--color-rule, #d5d9e0); border-radius: 10px; background: var(--color-paper-alt, #eceef1); padding: 12px; } .ds-plate-inner { border-radius: 6px; background: var(--color-plate-dark, #16181d); color: var(--color-surface, #ffffff); padding: 36px 24px; text-align: center; font-weight: 600; }"
+      "description": "Single clickable matte Starry Nocturne specimen plate without nested card framing.",
+      "html": "<div class=\"ds-plate\">Project Media</div>",
+      "css": ".ds-plate { border: 1px solid var(--color-rule-strong, #818999); border-radius: 10px; background: var(--color-plate-dark, #131525); color: var(--color-starlight, #ffffff); padding: 36px 24px; text-align: center; font-weight: 600; }"
     }
   ],
   "narrative": {
-    "northStar": "The Architectural Monograph",
-    "overview": "An uncluttered daylight editorial showcase grounded in crisp architectural mineral paper, deep charcoal ink, hairline rules, and a single Rioplatense terracotta accent. It rejects dark-mode SaaS template habits—no ambient radial glow blobs, no starfields, no floating bottom docks, no neon cyan gradients, and no decorative eyebrows above headings.\n\nAuthority comes from proportion, genuine project substance, and typographic contrast between an editorial display serif (Newsreader), a disciplined technical humanist sans (IBM Plex Sans), and restrained tabular monospace (IBM Plex Mono). One subtle terracotta horizontal rule draws across the hero divider on load when motion is allowed; everything else sits calm and tactile.",
+    "northStar": "The Astronomical Monograph — α Lyrae",
+    "overview": "A three-act daylight-to-nocturne (and stepped nocturnal dark-mode) editorial showcase grounded in observatory mineral paper, twilight stone, matte Starry Nocturne plates, 1px hairline rules, and the official Admire Vega (Uma Musume: Pretty Derby / Starry Nocturne) palette translated into print-grade web craft. It rejects dark-mode SaaS template habits—no ambient radial glow blobs, no starfield wallpapers, no floating bottom docks, no glassmorphism blur, no 4-point AI sparkles, and no decorative eyebrows above headings.\n\nAuthority comes from tonal contrast across the three bands (Light default: #f6f7fa -> #eceff5 -> #131525; Stepped Dark mode: #0e111f -> #15192b -> #090b15), genuine project substance, and typographic contrast between an editorial display serif (Newsreader), a disciplined technical humanist sans (IBM Plex Sans), and restrained tabular monospace (IBM Plex Mono).",
     "keyCharacteristics": [
-      "Crisp mineral paper ground (#f6f7f8) with pure white surface panels (#ffffff) and cool stone mats (#eceef1).",
-      "Strict 1px hairline structure (#d5d9e0 and #848b96) separating projects, metadata facts, and sections without drop shadows.",
-      "Persistent top header navigation with always-visible language control (ES / EN) and IntersectionObserver scroll-spy.",
-      "Flat matte dark archival backdrop (#16181d) reserved solely for framing dark UI screenshots and brand plates inside stone mats."
+      "Three-act tonal architecture: Light default (#f6f7fa -> #eceff5 -> #131525) and Stepped Dark (#0e111f -> #15192b -> #090b15) preserving Peak-End contrast and plate separation.",
+      "Strict 1px hairline structure separating projects, metadata facts, and sections without drop shadows.",
+      "Persistent compact sticky top header (unsticking under 200% zoom or short viewports) with 44x44px theme toggle (portfolio-theme cookie) and single 44x44px language toggle (?lang=en URL sync), plus mount-aware scroll-spy.",
+      "Clickable project plates inside flat matte Starry Nocturne archival frames (#131525) with explicit destination cues (Demo / GitHub): real dashboard screenshot (01, 608x307 framed without upscaling on tablet) and curated Vellura brand specimen (02).",
+      "Deliberate astronomical bookends: static twin availability dot, asymmetric twin-star signature on FG monogram, permanent gold meridian tick + static Hero LyraMark, α Lyrae Star Gold footer colophon, and developer console banner."
     ],
     "rules": [
-      { "name": "The One Terracotta Rule", "body": "Terracotta (#b33f24) signals primary actions, active location, and focus rings—never full-bleed backgrounds or decorative gradients.", "section": "colors" },
-      { "name": "The No-Halo Rule", "body": "Every surface uses solid colors and crisp 1px borders (#d5d9e0); radial gradients, colored glows, and frosted glass blur are banned.", "section": "colors" },
-      { "name": "The Bare Heading Rule", "body": "Headings (h1, h2, h3) stand alone without decorative kickers or eyebrows above them, balanced with text-wrap: balance.", "section": "typography" },
+      { "name": "The Three-Act Tonal Cadence Rule", "body": "Light mode steps #f6f7fa -> #eceff5 -> #131525; Dark mode steps #0e111f -> #15192b -> #090b15, keeping #131525 plates visually distinct.", "section": "colors" },
+      { "name": "The Vega Blue & Ribbon Gold Rule", "body": "Vega Blue (#3865a1) + Ribbon Gold (#8a651f) own daylight accents; Vega Starlight (#7aa0cf) + Star Gold (#c8a45e) own dark-mode and closing nocturne accents.", "section": "colors" },
+      { "name": "The No-Halo Rule", "body": "Every surface uses solid colors and crisp 1px borders; radial gradients, colored glows, starfield wallpapers, and frosted glass blur are banned.", "section": "colors" },
+      { "name": "The Single Shooting Star Rule", "body": "The hero divider executes one ~1.1s non-looping gold pass on load when motion is allowed, anchors at a permanent Ribbon Gold meridian tick, and renders completely static under prefers-reduced-motion: reduce.", "section": "motion" },
+      { "name": "The Bare Heading Rule", "body": "Headings (h1, h2, h3) stand alone without decorative kickers, eyebrows, or numbered chapter badges beside h2 headings, balanced with text-wrap: balance.", "section": "typography" },
       { "name": "The 13px Floor Rule", "body": "No visible UI text renders below 0.8125rem (13px) on any viewport, and primary navigation labels stay >=0.875rem (14px).", "section": "typography" },
-      { "name": "The Flat-Paper Rule", "body": "Zero box-shadows on cards, headers, or buttons; visual separation relies on background contrast and 1px borders.", "section": "elevation" }
+      { "name": "The Flat-Paper Rule", "body": "Zero box-shadows on cards, headers, or buttons; visual separation relies on tonal bands and 1px borders.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep prefers-reduced-motion: reduce targeted to spatial transforms and the hero rule draw while preserving subtle 150ms color/border transitions.",
-      "Do frame dark project screenshots inside a flat matte #16181d plate at native aspect ratio (align-self: start) so no UI details clip or stretch.",
-      "Do sync accessible button labels with visible dynamic state (Copy email -> Copying… -> Email copied)."
+      "Do keep prefers-reduced-motion: reduce targeted to spatial transforms, the hero rule draw, and the single-pass shooting star while preserving subtle 150ms color/border transitions.",
+      "Do frame dark project specimens inside #131525 plates as real clickable links, keeping Vellura as a curated archival brand specimen without fabricating screenshots.",
+      "Do group sign-in notices directly beside project action links and signal external tabs uniformly (ArrowUpRight).",
+      "Do keep every text node inside Starry Nocturne (#131525) tinted (#ffffff, #d6dce8, #a5b0c6, #c8a45e, #d6ba82, #f2a1a1) rather than flat neutral gray."
     ],
     "donts": [
-      "Don't add eyebrows/kickers above headings, floating bottom pill docks, glowing cyan badges, starfield textures, or radial ambient glows.",
-      "Don't place mailto: or in-page anchor links under ArrowUpRight; reserve ArrowUpRight strictly for target=\"_blank\" external sites.",
-      "Don't render interactive controls or metadata labels smaller than 13px (0.8125rem)."
+      "Don't add eyebrows/kickers above headings, numbered chapter badges next to h2 headings, floating bottom pill docks, starfield wallpaper textures, or radial ambient glows.",
+      "Don't render interactive controls or metadata labels smaller than 13px (0.8125rem) or touch targets under 44x44px.",
+      "Don't animate hover zoom on non-interactive images."
     ]
   }
 }
