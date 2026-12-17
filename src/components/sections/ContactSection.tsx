@@ -3,10 +3,13 @@ import { SocialLinksCard } from "@/components/ui/bento/SocialLinksCard";
 
 export function ContactSection() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="page-width contact-section">
-      <div className="contact-layout">
-        <CopyEmailCard />
-        <SocialLinksCard />
+    <section id="contact" aria-labelledby="contact-heading" className="nocturne-band">
+      <div className="page-width contact-section">
+        <div aria-hidden="true" className="nocturne-lead-rule" />
+        <div className="contact-layout">
+          <CopyEmailCard />
+          <SocialLinksCard />
+        </div>
       </div>
     </section>
   );

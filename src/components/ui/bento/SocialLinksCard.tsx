@@ -38,12 +38,12 @@ export function SocialLinksCard() {
             className="social-link"
           >
             <span className="flex items-center gap-3">
-              <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center">
+              <span aria-hidden="true" className="social-icon-wrap">
                 <Icon className="h-5 w-5" />
               </span>
               <span className="text-base font-medium">{name}</span>
             </span>
-            <ArrowUpRight aria-hidden="true" className="h-4 w-4 text-ink-muted" strokeWidth={2} />
+            <ArrowUpRight aria-hidden="true" className="social-arrow h-4 w-4" strokeWidth={2} />
           </a>
         ))}
       </div>
