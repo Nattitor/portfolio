@@ -14,14 +14,14 @@ Está hecho con Next.js, React, TypeScript y Tailwind CSS. Se puede ver en espa�
 
 ## Correrlo en local
 
-Necesitás Node.js 22 (desde la versión 22.13) o 24 en adelante, y npm.
+Necesitas Node.js 22 (desde la versión 22.13) o 24 en adelante, y npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Después, abrí http://localhost:3000. No hace falta configurar variables de entorno ni conectar una base de datos. Las fuentes se descargan durante el build con `next/font` y después se sirven desde el sitio.
+Después, abre http://localhost:3000. No hace falta configurar variables de entorno ni conectar una base de datos. Las fuentes se descargan durante el build con `next/font` y después se sirven desde el sitio.
 
 Para probar el build de producción:
 
@@ -41,7 +41,7 @@ Esto ejecuta ESLint, la comprobación de tipos, el build y las pruebas de Playwr
 
 Se revisan los idiomas, filtros, enlaces, copiado del correo, navegación con teclado y distintos tamaños de pantalla. También hay comprobaciones de accesibilidad con axe y de las cabeceras de seguridad. El portapapeles se simula: las pruebas no cambian lo que tengas copiado.
 
-Para revisar las dependencias, podés ejecutar `npm audit`.
+Para revisar las dependencias, puedes ejecutar `npm audit`.
 
 ## Cambiar el contenido
 
@@ -53,6 +53,6 @@ El sitio abre en español si no hay una preferencia guardada. Al cambiar de idio
 
 Se puede desplegar en Vercel o en un servidor con soporte para Next.js. Necesita renderizado en el servidor para resolver el idioma y generar el nonce de la CSP; no está configurado como exportación estática.
 
-Si cambiás el dominio, actualizá `profile.url` en [portfolioData.ts](<src/constants/portfolioData.ts>): de ahí salen la URL canónica, robots y sitemap. Las cabeceras de seguridad están en [next.config.ts](<next.config.ts>) y [proxy.ts](<src/proxy.ts>).
+Si cambias el dominio, actualizá `profile.url` en [portfolioData.ts](<src/constants/portfolioData.ts>): de ahí salen la URL canónica, robots y sitemap. Las cabeceras de seguridad están en [next.config.ts](<next.config.ts>) y [proxy.ts](<src/proxy.ts>).
 
 © Freddy Guerra. Todos los derechos reservados.
