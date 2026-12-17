@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const email = "Ryufg.100@gmail.com";
-const projects = ["Nattitor Analytics Dashboard", "Vellura"];
+const projects = ["Nattitor Operations", "Vellura", "Augma Core"];
 const contactStatus = (page: Page) => page.locator("#contact [role='status'], #contact [role='alert']");
 
 async function switchToEnglish(page: Page) {
@@ -42,10 +42,41 @@ test("Spanish SSR, keyboard navigation, projects, OG image and production securi
   await expect(contactStatus(page)).toHaveText("");
 
   const articles = page.locator("#projects article");
-  await expect(articles).toHaveCount(2);
+  await expect(articles).toHaveCount(3);
   for (const name of projects) {
     await expect(articles.getByRole("heading", { name, exact: true })).toBeVisible();
   }
+  await expect(page.locator(".project-dashboard .project-technologies li")).toHaveText([
+    "Next.js",
+    "TypeScript",
+    "SQLite",
+    "Tailwind CSS",
+  ]);
+  await expect(page.locator(".project-vellura .project-technologies li")).toHaveText([
+    "Next.js",
+    "TypeScript",
+    "Supabase",
+    "Tailwind CSS",
+  ]);
+  await expect(page.locator(".project-augma .project-technologies li")).toHaveText([
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "JavaScript",
+  ]);
+  await expect(page.locator(".project-augma a[href*='augmacore.xyz']")).toHaveCount(0);
+  await expect(page.locator(".project-augma .project-plate-link")).toHaveAttribute(
+    "href",
+    "https://augma-project.nattitor.workers.dev"
+  );
+  await expect(page.locator(".project-augma .project-links a").nth(0)).toHaveAttribute(
+    "href",
+    "https://augma-project.nattitor.workers.dev"
+  );
+  await expect(page.locator(".project-augma .project-links a").nth(1)).toHaveAttribute(
+    "href",
+    "https://github.com/Nattitor/augma-project"
+  );
   await expect(page.locator('a[href="#"]')).toHaveCount(0);
 
   const images = page.locator("#projects img");
@@ -54,6 +85,18 @@ test("Spanish SSR, keyboard navigation, projects, OG image and production securi
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
   }
+
+  const augmaSvg = page.locator('.project-augma [data-brand="augma-logo"]');
+  await augmaSvg.scrollIntoViewIfNeeded();
+  await expect(augmaSvg).toBeVisible();
+  const augmaColors = await augmaSvg.evaluate((svg) => ({
+    bg: getComputedStyle(svg.parentElement!).backgroundColor,
+    stroke: getComputedStyle(svg).stroke,
+  }));
+  expect(augmaColors).toEqual({
+    bg: "rgb(71, 166, 255)",
+    stroke: "rgb(6, 11, 20)",
+  });
 
   for (const link of await page.locator('a[target="_blank"]').all()) {
     await expect(link).toHaveAttribute("rel", /noopener/);
@@ -96,6 +139,11 @@ test("URL-addressable English SSR and cookie persistence", async ({ page, contex
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveTitle("Freddy Guerra | Web Developer");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /web developer/i);
+  for (const name of projects) {
+    await expect(page.locator("#projects article").getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+  await expect(page.locator(".project-augma .project-plate-cue")).toHaveText("Preview");
+  await expect(page.locator(".project-augma .project-links a").nth(0)).toContainText("Open preview");
   expect((await context.cookies()).find((cookie) => cookie.name === "portfolio-lang")).toMatchObject({
     value: "en",
     sameSite: "Lax",
@@ -289,4 +337,8 @@ test("reduced motion keeps scroll-behavior auto and suppresses spatial motion wi
   expect(await page.locator(".button-primary").first().evaluate((node) => getComputedStyle(node).transitionDuration)).not.toBe("0s");
   await page.locator(".project-dashboard .project-plate-link").hover();
   await expect(page.locator(".project-dashboard img")).toHaveCSS("transform", "none");
+  await page.locator(".project-vellura .project-plate-link").hover();
+  await expect(page.locator(".project-vellura img")).toHaveCSS("transform", "none");
+  await page.locator(".project-augma .project-plate-link").hover();
+  await expect(page.locator('.project-augma [data-brand="augma-logo"]')).toHaveCSS("transform", "none");
 });

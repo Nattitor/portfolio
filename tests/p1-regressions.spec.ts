@@ -58,25 +58,44 @@ for (const width of [320, 768, 1440]) {
       for (const theme of ["light", "dark"]) {
         if (theme === "dark") await page.locator('[data-control="theme-toggle"]').click();
         const articles = page.locator("#projects article");
+        await expect(articles).toHaveCount(3);
         for (const article of await articles.all()) {
           const links = article.locator(".project-links a");
           await expect(links).toHaveCount(2);
           await expect(links.nth(0)).toHaveClass(/project-action-primary/);
-          await expect(links.nth(0)).toHaveAttribute("href", /vercel\.app/);
+          await expect(links.nth(0)).toHaveAttribute("href", /vercel\.app|workers\.dev/);
           await expect(links.nth(1)).toHaveAttribute("href", /github\.com/);
           expect(await article.locator(".project-technologies li").first().evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
         }
-        const dashboard = page.locator(".project-dashboard");
-        const image = dashboard.locator(".project-dashboard-img");
-        await image.scrollIntoViewIfNeeded();
-        const imageBox = await image.boundingBox();
-        const cueBox = await dashboard.locator(".project-plate-cue").boundingBox();
-        expect(cueBox!.y).toBeGreaterThanOrEqual(imageBox!.y + imageBox!.height - 1);
-        expect(imageBox!.width).toBeLessThanOrEqual(608);
-        await expect(image).toHaveAttribute("width", "608");
-        await expect(image).toHaveAttribute("height", "307");
-        await expect(page.locator(".project-vellura .project-cover-cue")).toHaveText("GitHub");
-        await expect(page.locator(".project-vellura .project-plate-inner")).not.toContainText(/Lámina 02|Plate 02/);
+
+        for (const selector of [".project-dashboard", ".project-vellura"]) {
+          const card = page.locator(selector);
+          const image = card.locator(".project-media-img");
+          await image.scrollIntoViewIfNeeded();
+          const imageBox = await image.boundingBox();
+          const cueBox = await card.locator(".project-plate-cue").boundingBox();
+          expect(cueBox!.y).toBeGreaterThanOrEqual(imageBox!.y + imageBox!.height - 1);
+          await expect(image).toHaveAttribute("width", "1280");
+          await expect(image).toHaveAttribute("height", "800");
+        }
+
+        const augma = page.locator(".project-augma");
+        const augmaStage = augma.locator(".project-cover-augma");
+        await augmaStage.scrollIntoViewIfNeeded();
+        const stageBox = await augmaStage.boundingBox();
+        const augmaCueBox = await augma.locator(".project-plate-cue").boundingBox();
+        expect(augmaCueBox!.y).toBeGreaterThanOrEqual(stageBox!.y + stageBox!.height - 1);
+        const augmaColors = await augma.locator('[data-brand="augma-logo"]').evaluate((svg) => ({
+          bg: getComputedStyle(svg.parentElement!).backgroundColor,
+          stroke: getComputedStyle(svg).stroke,
+        }));
+        expect(augmaColors).toEqual({
+          bg: "rgb(71, 166, 255)",
+          stroke: "rgb(6, 11, 20)",
+        });
+        await expect(augma.locator(".project-note")).toHaveCount(0);
+
+        await expect(page.locator(".project-vellura .project-plate-inner")).not.toContainText(/Lámina 02|Plate 02|Requiere iniciar sesión|Sign-in required/);
         await expect(page.locator(".project-vellura .project-gated-cluster .project-note")).toBeVisible();
       }
     });

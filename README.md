@@ -8,11 +8,9 @@ Está hecho con Next.js, React, TypeScript y Tailwind CSS. Se puede ver en espa�
 
 ## Proyectos
 
-- [Nattitor Analytics Dashboard](https://github.com/Nattitor/b2b-dashboard): un panel de métricas con Supabase y Recharts.
-- [Vellura](https://github.com/Nattitor/Vellura): un espacio para preparar cartas de presentación y pitches a partir del CV, guardar documentos y exportarlos a PDF. Para usar la aplicación hay que iniciar sesión.
-- **Miru**: todavía en desarrollo. Voy a compartir el enlace cuando esté listo.
-
-La portada de Vellura usa [el logo del propio proyecto](https://github.com/Nattitor/Vellura/blob/c965328bffa742b108ad3880cc1d32db523ac272/components/ui/vellura-logo.tsx), no una captura de su interfaz.
+- [Nattitor Operations](https://github.com/Nattitor/b2b-dashboard): panel B2B de pagos y cobranzas sobre SQLite local con Next.js, TypeScript y Tailwind CSS.
+- [Vellura](https://github.com/Nattitor/Vellura): espacio de trabajo para preparar cartas de presentación y pitches a partir del CV, guardar borradores con Supabase y exportar a PDF. Para usar el editor hay que iniciar sesión.
+- [Augma Core](https://github.com/Nattitor/augma-project): prototipo frontend bilingüe en React, Vite y Tailwind CSS para una suite de servicios orientados a la privacidad.
 
 ## Correrlo en local
 

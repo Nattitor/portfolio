@@ -21,8 +21,10 @@ export function ProjectCard({
   const titleId = `project-${project.id}-title`;
   const plateNumber = String(index + 1).padStart(2, "0");
   const isGated = "note" in content;
-  const plateHref = isGated ? project.repoUrl : project.liveUrl;
-  const plateLabel = (isGated ? t.projects.inspectRepoSpecimen : t.projects.openSpecimen).replace(
+  const isPreview = project.id === "augma";
+  const primaryLabel = isPreview ? t.projects.livePreview : t.projects.liveDemo;
+  const plateCue = isPreview ? t.projects.plateCuePreview : t.projects.plateCueDemo;
+  const plateLabel = (isPreview ? t.projects.openPreviewSpecimen : t.projects.openSpecimen).replace(
     "{title}",
     content.title
   );
@@ -31,7 +33,7 @@ export function ProjectCard({
     <article aria-labelledby={titleId} className={`project-row project-${project.id}`}>
       <div className="project-plate">
         <a
-          href={plateHref}
+          href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${plateLabel} (${t.common.newTab})`}
@@ -39,29 +41,25 @@ export function ProjectCard({
         >
           {project.image ? (
             <div className="project-plate-inner">
-              <div className="project-plate-dashboard">
+              <div className="project-plate-media">
                 <Image
-                  src={project.image}
+                  src={project.image.src}
                   alt={t.projects.imageAlt.replace("{title}", content.title)}
-                  width={608}
-                  height={307}
+                  width={project.image.width}
+                  height={project.image.height}
                   priority={priority}
-                  sizes="(max-width: 639px) calc(100vw - 32px), 608px"
-                  className="project-dashboard-img"
+                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 899px) calc(100vw - 64px), 608px"
+                  className="project-media-img"
                 />
               </div>
               <span aria-hidden="true" className="project-plate-cue">
-                <span>{t.projects.plateCueDemo}</span>
+                <span>{plateCue}</span>
                 <ArrowUpRight aria-hidden="true" size={13} />
               </span>
             </div>
-          ) : (
-            <ProjectCover
-              auth={"specimenAuth" in content ? content.specimenAuth : ""}
-              ledger={"specimenLedger" in content ? content.specimenLedger : ""}
-              cue={t.projects.plateCueCode}
-            />
-          )}
+          ) : project.brandCover ? (
+            <ProjectCover brand={project.brandCover} cue={plateCue} />
+          ) : null}
         </a>
       </div>
 
@@ -95,8 +93,8 @@ export function ProjectCard({
               <ActionLink
                 href={project.liveUrl}
                 type="primary"
-                label={t.projects.liveDemo}
-                accessibleLabel={`${t.projects.liveDemo}: ${content.title} (${t.common.newTab})`}
+                label={primaryLabel}
+                accessibleLabel={`${primaryLabel}: ${content.title} (${t.common.newTab})`}
               />
               {isGated && "note" in content && (
                 <span className="project-note">

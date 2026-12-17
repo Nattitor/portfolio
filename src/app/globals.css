@@ -618,22 +618,20 @@
     border-color: var(--plate-border-hover);
   }
 
-  .project-plate-dashboard {
-    aspect-ratio: 608 / 307;
+  .project-plate-media {
+    aspect-ratio: 16 / 10;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
+    overflow: hidden;
   }
 
-  .project-dashboard-img {
+  .project-media-img {
     display: block;
     width: 100%;
-    max-width: 608px;
-    height: auto;
-  }
-
-  .project-plate-dashboard img {
+    height: 100%;
+    object-fit: cover;
     transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -657,114 +655,21 @@
     color: var(--color-gold-plate-hover);
   }
 
-  .project-cover-vellura {
-    position: relative;
+  .project-cover-augma {
+    aspect-ratio: 16 / 10;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-    min-height: 14rem;
-    padding: 1.35rem 1.5rem;
-  }
-
-  .specimen-corner {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    pointer-events: none;
-  }
-
-  .specimen-corner-tl {
-    top: 10px;
-    left: 10px;
-    border-top: 1px solid var(--color-gold-plate);
-    border-left: 1px solid var(--color-gold-plate);
-  }
-
-  .specimen-corner-tr {
-    top: 10px;
-    right: 10px;
-    border-top: 1px solid var(--color-gold-plate);
-    border-right: 1px solid var(--color-gold-plate);
-  }
-
-  .specimen-corner-bl {
-    bottom: 10px;
-    left: 10px;
-    border-bottom: 1px solid var(--color-gold-plate);
-    border-left: 1px solid var(--color-gold-plate);
-  }
-
-  .specimen-corner-br {
-    bottom: 10px;
-    right: 10px;
-    border-bottom: 1px solid var(--color-gold-plate);
-    border-right: 1px solid var(--color-gold-plate);
-  }
-
-  .project-cover-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-starlight-muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
-  .project-cover-auth {
-    color: var(--color-starlight-secondary);
-  }
-
-  .project-cover-brand {
-    display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    margin-block: auto;
+    width: 100%;
+    background-color: #47a6ff;
+    color: #060b14;
   }
 
-  .vellura-logo {
-    width: clamp(3.5rem, 7vw, 5.25rem);
+  .augma-logo-svg {
+    width: clamp(5.75rem, 12vw, 8.25rem);
     height: auto;
-  }
-
-  .project-cover-wordmark {
-    color: var(--color-starlight);
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .project-cover-ledger {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    border-top: 1px solid var(--color-nocturne-rule);
-    padding-top: 0.625rem;
-    color: var(--color-starlight-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
-  .project-cover-cue {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    white-space: nowrap;
-    color: var(--color-gold-plate);
-  }
-
-  .project-plate-link:hover .project-cover-cue,
-  .project-plate-link:focus-visible .project-cover-cue {
-    color: var(--color-gold-plate-hover);
+    display: block;
+    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .project-dossier {
@@ -842,15 +747,23 @@
   .project-technologies {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.35rem 0.65rem;
     margin-top: 1.125rem;
   }
 
   .project-technologies li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.8125rem;
     line-height: 1.4;
+  }
+
+  .project-technologies li + li::before {
+    content: "·";
+    color: var(--border-strong);
   }
 
   .project-footer {
@@ -1248,6 +1161,13 @@
   }
 }
 
+@media (min-width: 360px) and (max-width: 379px) {
+  .site-header-inner {
+    width: min(100% - 0.5rem, 68rem);
+    gap: 0.125rem;
+  }
+}
+
 @media (max-width: 359px) {
   .site-header-inner {
     display: grid;
@@ -1332,12 +1252,6 @@
     display: inline-block;
   }
 
-  .project-cover-vellura {
-    aspect-ratio: 608 / 307;
-    min-height: 0;
-    padding: 1.5rem 1.85rem;
-  }
-
   .section-header-row {
     flex-direction: row;
     align-items: baseline;
@@ -1415,7 +1329,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-plate-link:hover .project-plate-dashboard img {
+  .project-plate-link:hover .project-plate-media img,
+  .project-plate-link:hover .augma-logo-svg {
     transform: scale(1.015);
   }
 
@@ -1487,7 +1402,8 @@
     opacity: 0;
   }
 
-  .project-plate-dashboard img,
+  .project-plate-media img,
+  .augma-logo-svg,
   .button-primary svg,
   .button-secondary svg,
   .social-arrow,
@@ -1495,7 +1411,8 @@
     transition: none;
   }
 
-  .project-plate-link:hover .project-plate-dashboard img,
+  .project-plate-link:hover .project-plate-media img,
+  .project-plate-link:hover .augma-logo-svg,
   .button-primary:hover svg,
   .button-secondary:hover svg,
   .social-link:hover .social-arrow,
@@ -1509,7 +1426,8 @@
   .project-plate,
   .project-plate-inner,
   .project-plate-cue,
-  .project-plate-archival .project-plate-dashboard,
+  .project-plate-media,
+  .project-cover-augma,
   .project-technologies li,
   .stack-panel,
   .practice-list,

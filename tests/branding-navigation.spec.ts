@@ -32,7 +32,7 @@ test("header monogram, static Lyra, tonal bands, plate cues, Vellura lock cluste
   await expect(page.locator("#home .hero-actions a.button-secondary")).toHaveAttribute("href", "#contact");
 
   const articles = page.locator("#projects article");
-  await expect(articles).toHaveCount(2);
+  await expect(articles).toHaveCount(3);
   for (const article of await articles.all()) {
     const plateLink = article.locator("a.project-plate-link");
     await expect(plateLink).toHaveAttribute("target", "_blank");
@@ -42,7 +42,8 @@ test("header monogram, static Lyra, tonal bands, plate cues, Vellura lock cluste
   }
 
   await expect(page.locator(".project-dashboard .project-plate-cue")).toHaveText("Demo");
-  await expect(page.locator(".project-vellura .project-cover-cue")).toHaveText("GitHub");
+  await expect(page.locator(".project-vellura .project-plate-cue")).toHaveText("Demo");
+  await expect(page.locator(".project-augma .project-plate-cue")).toHaveText("Vista previa");
 
   const velluraGatedCluster = page.locator(".project-vellura .project-gated-cluster");
   await expect(velluraGatedCluster.getByRole("link", { name: /Abrir aplicación/ })).toBeVisible();
@@ -82,21 +83,24 @@ test("header monogram, static Lyra, tonal bands, plate cues, Vellura lock cluste
   await expect(themeToggle).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
-  const cover = page.locator(".project-vellura .project-cover-vellura");
-  await expect(cover).toHaveAttribute("aria-hidden", "true");
-  await expect(cover.locator(".project-cover-wordmark")).toHaveText("Vellura");
-  const logo = cover.locator("img");
-  await expect(logo).toHaveAttribute("src", "/images/projects/vellura-logo.svg");
-  await expect(logo).toHaveAttribute("alt", "");
-  await logo.scrollIntoViewIfNeeded();
-  await expect.poll(() => logo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
+  const velluraImg = page.locator(".project-vellura .project-media-img");
+  await velluraImg.scrollIntoViewIfNeeded();
+  await expect.poll(() => velluraImg.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
 
-  const response = await page.request.get("/images/projects/vellura-logo.svg");
-  expect(response.status()).toBe(200);
-  expect(response.headers()["content-type"]).toContain("image/svg+xml");
-  const svg = await response.text();
-  expect(svg).toContain("M110 220L400 220L500 515L630 780L370 780Z");
-  expect(svg).not.toMatch(/<script|<foreignObject|(?:href|onload)=/i);
+  const augmaCover = page.locator(".project-augma .project-plate-inner");
+  await expect(augmaCover).toHaveAttribute("aria-hidden", "true");
+  const augmaSvg = augmaCover.locator('[data-brand="augma-logo"]');
+  await augmaSvg.scrollIntoViewIfNeeded();
+  await expect(augmaSvg).toBeVisible();
+  await expect(augmaSvg).toHaveAttribute("viewBox", "0 0 64 64");
+
+  const augmaAssetResponse = await page.request.get("/images/projects/augma-logo.svg");
+  expect(augmaAssetResponse.status()).toBe(200);
+  expect(augmaAssetResponse.headers()["content-type"]).toContain("image/svg+xml");
+  const augmaSvgSource = await augmaAssetResponse.text();
+  expect(augmaSvgSource).toContain('viewBox="0 0 64 64"');
+  expect(augmaSvgSource).toContain('stroke="currentColor"');
+  expect(augmaSvgSource).not.toMatch(/<script|<foreignObject|(?:href|onload)=/i);
 });
 
 for (const width of [320, 360, 390, 640]) {

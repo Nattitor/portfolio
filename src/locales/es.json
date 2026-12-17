@@ -28,36 +28,43 @@
   },
   "projects": {
     "heading": "Proyectos",
-    "description": "Aplicaciones publicadas con su código fuente abierto.",
+    "description": "Aplicaciones y prototipos publicados con su código fuente abierto.",
     "liveDemo": "Abrir aplicación",
+    "livePreview": "Abrir vista previa",
     "sourceCode": "Ver código",
     "imageAlt": "Captura de pantalla de {title}",
     "openSpecimen": "Abrir aplicación {title}",
-    "inspectRepoSpecimen": "Ver código fuente de {title}",
+    "openPreviewSpecimen": "Abrir vista previa de {title}",
     "plateCueDemo": "Demo",
-    "plateCueCode": "GitHub",
+    "plateCuePreview": "Vista previa",
     "items": {
       "dashboard": {
-        "title": "Nattitor Analytics Dashboard",
-        "category": "Panel de analíticas B2B",
-        "description": "Panel de métricas financieras con series temporales en Recharts y tabla de transacciones con paginación del lado del servidor sobre Supabase.",
+        "title": "Nattitor Operations",
+        "category": "Panel de pagos y cobranzas B2B",
+        "description": "Panel de solo lectura para consultar pagos de clientes y seguir cobranzas, con consultas paginadas sobre SQLite local, inspector por transacción y exportación CSV.",
         "highlights": [
-          "Consultas paginadas en servidor para evitar cargar miles de registros en el navegador",
-          "Visualización de ingresos mensuales, usuarios activos y transacciones\u00A0exitosas"
+          "Vistas de resumen mensual, libro de transacciones filtrable y seguimiento de pagos pendientes o rechazados",
+          "Base SQLite en servidor sin credenciales externas, tema claro/oscuro y atajos de\u00A0teclado"
         ]
       },
       "vellura": {
         "title": "Vellura",
         "category": "Espacio de trabajo para postulaciones",
-        "description": "Aplicación para redactar cartas de presentación y pitches a partir del CV, organizar versiones en borradores y exportar documentos en PDF.",
+        "description": "Aplicación para redactar cartas de presentación y pitches a partir del CV con streaming de IA, gestionar borradores con historial de revisiones y exportar a PDF.",
         "highlights": [
-          "Persistencia de documentos por cuenta en Supabase con sesiones\u00A0autenticadas",
-          "Flujo de edición y exportación directa a PDF listo para enviar"
+          "Persistencia de perfiles, documentos y cuotas por cuenta en Supabase con sesiones\u00A0autenticadas",
+          "Carga de CV, edición en papel digital con borradores recuperables y exportación directa a\u00A0PDF"
         ],
-        "note": "Requiere iniciar sesión",
-        "specimenTag": "Lámina 02 · Marca",
-        "specimenAuth": "Acceso Supabase",
-        "specimenLedger": "CV → Borradores → PDF"
+        "note": "Requiere iniciar sesión"
+      },
+      "augma": {
+        "title": "Augma Core",
+        "category": "Prototipo de suite de privacidad",
+        "description": "Prototipo frontend bilingüe de una suite de servicios privados: incluye una vista previa interactiva de Privora sobre datos simulados, consolas preliminares de Search y DNS, y documentación técnica.",
+        "highlights": [
+          "Interfaz en React y Vite con selector de servicios, páginas en /docs y soporte bilingüe ES/EN",
+          "Presenta la arquitectura prevista con Rauthy SSO/OIDC y WebAuthn para mensajería cifrada, buscador y\u00A0DNS"
+        ]
       }
     }
   },

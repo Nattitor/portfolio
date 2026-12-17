@@ -1,10 +1,19 @@
+export type ProjectId = "dashboard" | "vellura" | "augma";
+
+export interface ProjectImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface Project {
-  id: "dashboard" | "vellura";
+  id: ProjectId;
   year: string;
   technologies: string[];
   liveUrl: string;
   repoUrl: string;
-  image?: string;
+  image?: ProjectImage;
+  brandCover?: "augma";
 }
 
 export const portfolioData = {
@@ -20,10 +29,14 @@ export const portfolioData = {
     {
       id: "dashboard",
       year: "2026",
-      technologies: ["Next.js", "TypeScript", "Supabase", "Recharts"],
+      technologies: ["Next.js", "TypeScript", "SQLite", "Tailwind CSS"],
       liveUrl: "https://nattitor-dashboard.vercel.app/",
       repoUrl: "https://github.com/Nattitor/b2b-dashboard",
-      image: "/images/projects/nattitor-dashboard.webp",
+      image: {
+        src: "/images/projects/nattitor-operations.webp",
+        width: 1280,
+        height: 800,
+      },
     },
     {
       id: "vellura",
@@ -31,6 +44,19 @@ export const portfolioData = {
       technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
       liveUrl: "https://vellura-ai.vercel.app/",
       repoUrl: "https://github.com/Nattitor/Vellura",
+      image: {
+        src: "/images/projects/vellura-preview.webp",
+        width: 1280,
+        height: 800,
+      },
+    },
+    {
+      id: "augma",
+      year: "2026",
+      technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
+      liveUrl: "https://augma-project.nattitor.workers.dev",
+      repoUrl: "https://github.com/Nattitor/augma-project",
+      brandCover: "augma",
     },
   ] satisfies Project[],
 };

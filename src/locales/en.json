@@ -28,36 +28,43 @@
   },
   "projects": {
     "heading": "Projects",
-    "description": "Shipped web applications paired with their public source code.",
+    "description": "Shipped web applications and prototypes paired with their public source code.",
     "liveDemo": "Open application",
+    "livePreview": "Open preview",
     "sourceCode": "View code",
     "imageAlt": "Screenshot of {title}",
     "openSpecimen": "Open application {title}",
-    "inspectRepoSpecimen": "Inspect {title} source code",
+    "openPreviewSpecimen": "Open preview for {title}",
     "plateCueDemo": "Live demo",
-    "plateCueCode": "GitHub",
+    "plateCuePreview": "Preview",
     "items": {
       "dashboard": {
-        "title": "Nattitor Analytics Dashboard",
-        "category": "B2B analytics dashboard",
-        "description": "Financial metrics panel with Recharts time-series views and a server-paginated transaction table backed by Supabase.",
+        "title": "Nattitor Operations",
+        "category": "B2B payments & collections dashboard",
+        "description": "Read-only dashboard for reviewing customer payments and tracking collections, backed by local SQLite queries, a transaction inspector, and CSV export.",
         "highlights": [
-          "Server-paginated queries so large transaction histories stay fast in the browser",
-          "Tracks monthly recurring revenue, active users, and successful transactions"
+          "Monthly revenue overview, filterable transaction ledger, and pending or failed payment follow-up",
+          "Server-side SQLite queries with zero external credentials, light/dark themes, and keyboard\u00A0shortcuts"
         ]
       },
       "vellura": {
         "title": "Vellura",
         "category": "Job application workspace",
-        "description": "Workspace for drafting tailored cover letters and pitches from a CV, saving drafts across sessions, and exporting documents to PDF.",
+        "description": "Workspace for drafting tailored cover letters and pitches from a stored resume with streamed AI responses, revision history, and direct PDF export.",
         "highlights": [
-          "Authenticated user document persistence powered by Supabase",
-          "Structured editing workflow with direct PDF export"
+          "Authenticated user profiles, document persistence, and atomic quotas powered by Supabase",
+          "Resume upload, archival paper editor with recoverable drafts, and one-click PDF\u00A0export"
         ],
-        "note": "Sign-in required",
-        "specimenTag": "Plate 02 · Brand",
-        "specimenAuth": "Supabase auth",
-        "specimenLedger": "CV → Drafts → PDF"
+        "note": "Sign-in required"
+      },
+      "augma": {
+        "title": "Augma Core",
+        "category": "Privacy suite prototype",
+        "description": "Bilingual frontend prototype for a privacy-oriented services suite, featuring an interactive Privora UI sandbox with mock data, preliminary Search and DNS consoles, and technical docs.",
+        "highlights": [
+          "Interactive React and Vite frontend with service previews, /docs pages, and ES/EN copy",
+          "Documents the planned Rauthy SSO/OIDC and WebAuthn architecture across messaging, search, and encrypted\u00A0DNS"
+        ]
       }
     }
   },
