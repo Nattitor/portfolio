@@ -15,7 +15,7 @@ export function ProjectsSection() {
       </div>
       <div id="project-list" className="project-list">
         {portfolioData.projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} priority={index === 0} />
+          <ProjectCard key={project.id} project={project} index={index} priority={index === 0} />
         ))}
       </div>
     </section>

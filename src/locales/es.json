@@ -32,6 +32,10 @@
     "liveDemo": "Abrir aplicación",
     "sourceCode": "Ver código",
     "imageAlt": "Captura de pantalla de {title}",
+    "openSpecimen": "Abrir aplicación {title}",
+    "inspectRepoSpecimen": "Ver código fuente de {title}",
+    "plateCueDemo": "Demo",
+    "plateCueCode": "GitHub",
     "items": {
       "dashboard": {
         "title": "Nattitor Analytics Dashboard",
@@ -50,7 +54,10 @@
           "Persistencia de documentos por cuenta en Supabase con sesiones\u00A0autenticadas",
           "Flujo de edición y exportación directa a PDF listo para enviar"
         ],
-        "note": "La aplicación requiere iniciar sesión."
+        "note": "Requiere iniciar sesión",
+        "specimenTag": "Lámina 02 · Marca",
+        "specimenAuth": "Acceso Supabase",
+        "specimenLedger": "CV → Borradores → PDF"
       }
     }
   },

@@ -20,7 +20,7 @@ export const portfolioData = {
     {
       id: "dashboard",
       year: "2026",
-      technologies: ["Next.js", "TypeScript", "Supabase", "Recharts", "Tailwind CSS"],
+      technologies: ["Next.js", "TypeScript", "Supabase", "Recharts"],
       liveUrl: "https://nattitor-dashboard.vercel.app/",
       repoUrl: "https://github.com/Nattitor/b2b-dashboard",
       image: "/images/projects/nattitor-dashboard.webp",
@@ -28,7 +28,7 @@ export const portfolioData = {
     {
       id: "vellura",
       year: "2026",
-      technologies: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind CSS"],
+      technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
       liveUrl: "https://vellura-ai.vercel.app/",
       repoUrl: "https://github.com/Nattitor/Vellura",
     },

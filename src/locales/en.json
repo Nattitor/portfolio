@@ -32,6 +32,10 @@
     "liveDemo": "Open application",
     "sourceCode": "View code",
     "imageAlt": "Screenshot of {title}",
+    "openSpecimen": "Open application {title}",
+    "inspectRepoSpecimen": "Inspect {title} source code",
+    "plateCueDemo": "Live demo",
+    "plateCueCode": "GitHub",
     "items": {
       "dashboard": {
         "title": "Nattitor Analytics Dashboard",
@@ -50,7 +54,10 @@
           "Authenticated user document persistence powered by Supabase",
           "Structured editing workflow with direct PDF export"
         ],
-        "note": "The application requires sign-in."
+        "note": "Sign-in required",
+        "specimenTag": "Plate 02 · Brand",
+        "specimenAuth": "Supabase auth",
+        "specimenLedger": "CV → Drafts → PDF"
       }
     }
   },
