@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="The Augma Project">
+  <path d="M 4.6 33.4 A 27.5 27.5 0 1 1 58.2 40" />
+  <path d="M 14.1 58.5 L 28 26.5 Q 32 17.3 36 26.5 L 41.2 38.5" />
+  <path d="M 46.4 50.4 L 49.9 58.5" />
+  <path d="M 11.7 36.9 A 21 21 0 1 1 52.7 35.2 C 50.8 46 36 47 19.1 47" />
+  <circle cx="32" cy="36.5" r="3" fill="currentColor" stroke="none" />
+</svg>
