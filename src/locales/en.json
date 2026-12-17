@@ -63,8 +63,8 @@
   },
   "about": {
     "heading": "About",
-    "lead": "I'm Freddy Guerra (@Nattitor), a web developer in Merlo, Buenos Aires.",
-    "body": "My work bridges interface engineering and the data layer: from TypeScript structure and Supabase queries to accessible, responsive components. I'm looking to join a remote product team or collaborate on web applications where execution quality matters.",
+    "lead": "I build web interfaces where the data model and visual clarity are designed together.",
+    "body": "My work bridges strict TypeScript structure, Supabase queries, and accessible, responsive components. I'm looking to join a remote product team or collaborate on web applications where execution quality is part of the design.",
     "factsLabel": "Working context",
     "facts": [
       {
@@ -73,22 +73,26 @@
       },
       {
         "label": "Focus",
-        "value": "Full-stack web interfaces with React, Next.js, and TypeScript"
+        "value": "Product web apps, server-backed dashboards, and authenticated\u00A0workflows"
       },
       {
         "label": "Languages",
-        "value": "Spanish (native) · English (written technical communication)"
+        "value": "Spanish (native) · English (written technical\u00A0communication)"
       }
     ],
-    "stackHeading": "Tools in production",
-    "stackGroups": [
+    "principlesHeading": "Engineering practice",
+    "principles": [
       {
-        "title": "Interface",
-        "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+        "title": "Server-first data queries",
+        "detail": "Server-paginated Supabase queries and authenticated persistence so the browser handles only what each view needs."
       },
       {
-        "title": "Data & charting",
-        "items": ["Supabase", "Recharts"]
+        "title": "Accessible by default",
+        "detail": "Complete keyboard navigation, verified color contrast, 44px touch targets, and reduced-motion support."
+      },
+      {
+        "title": "Production-ready architecture",
+        "detail": "Next.js server rendering, strict Content Security Policy headers, and end-to-end strict TypeScript."
       }
     ]
   },

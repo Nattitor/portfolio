@@ -63,32 +63,36 @@
   },
   "about": {
     "heading": "Sobre mí",
-    "lead": "Soy Freddy Guerra (@Nattitor), desarrollador web en Merlo, Buenos Aires.",
-    "body": "Trabajo entre el diseño de interfaz y la capa de datos: paso de la estructura en TypeScript y consultas en Supabase a componentes accesibles, responsivos y sin fricción. Busco incorporarme a un equipo remoto o colaborar en productos web donde la calidad de ejecución importe.",
+    "lead": "Construyo interfaces web donde el modelo de datos y la claridad visual se diseñan juntos.",
+    "body": "Trabajo entre el tipado en TypeScript, las consultas en Supabase y el detalle de cada componente accesible. Busco incorporarme a un equipo remoto o colaborar en aplicaciones web donde la calidad de ejecución sea parte del diseño.",
     "factsLabel": "Contexto profesional",
     "facts": [
       {
         "label": "Ubicación y horario",
-        "value": "Merlo, Buenos Aires (UTC−3) · overlap diario con EE. UU. Este y mañanas de Europa"
+        "value": "Merlo, Buenos Aires (UTC−3) · solapamiento horario diario con EE. UU. Este y mañanas de Europa"
       },
       {
         "label": "Enfoque",
-        "value": "Interfaces web full-stack en React, Next.js y\u00A0TypeScript"
+        "value": "Aplicaciones de producto, paneles con datos en servidor y flujos\u00A0autenticados"
       },
       {
         "label": "Idiomas",
         "value": "Español (nativo) · English (lectura y comunicación escrita\u00A0técnica)"
       }
     ],
-    "stackHeading": "Herramientas en producción",
-    "stackGroups": [
+    "principlesHeading": "Cómo trabajo",
+    "principles": [
       {
-        "title": "Interfaz",
-        "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+        "title": "Datos paginados en servidor",
+        "detail": "Consultas en Supabase y sesiones autenticadas diseñadas para enviar al navegador solo lo necesario en cada vista."
       },
       {
-        "title": "Datos y visualización",
-        "items": ["Supabase", "Recharts"]
+        "title": "Accesibilidad desde la base",
+        "detail": "Flujo completo por teclado, contraste verificado, áreas táctiles de al menos 44px y respeto por movimiento reducido."
+      },
+      {
+        "title": "Código listo para producción",
+        "detail": "Renderizado en servidor con Next.js, encabezados estrictos de seguridad y tipado completo en TypeScript."
       }
     ]
   },

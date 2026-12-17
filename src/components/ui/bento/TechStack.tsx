@@ -7,19 +7,15 @@ export function TechStack() {
 
   return (
     <div className="stack-panel">
-      <h3 id="stack-heading" className="stack-heading">{t.about.stackHeading}</h3>
-      <div className="stack-groups" aria-labelledby="stack-heading">
-        {t.about.stackGroups.map((group) => (
-          <div key={group.title} className="stack-group">
-            <p className="stack-group-title">{group.title}</p>
-            <ul className="stack-list">
-              {group.items.map((item) => (
-                <li key={item} className="stack-item">{item}</li>
-              ))}
-            </ul>
-          </div>
+      <h3 id="stack-heading" className="stack-heading">{t.about.principlesHeading}</h3>
+      <ul aria-labelledby="stack-heading" className="practice-list">
+        {t.about.principles.map((item) => (
+          <li key={item.title} className="practice-item">
+            <h4 className="practice-title">{item.title}</h4>
+            <p className="practice-detail">{item.detail}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
