@@ -5,7 +5,6 @@ import { ArrowUpRight, Lock } from "lucide-react";
 import type { Project } from "@/constants/portfolioData";
 import { useI18n } from "@/context/I18nContext";
 import { ActionLink } from "@/components/ui/ActionLink";
-import { ProjectCover } from "@/components/ui/ProjectCover";
 
 export function ProjectCard({
   project,
@@ -39,27 +38,23 @@ export function ProjectCard({
           aria-label={`${plateLabel} (${t.common.newTab})`}
           className="project-plate-link"
         >
-          {project.image ? (
-            <div className="project-plate-inner">
-              <div className="project-plate-media">
-                <Image
-                  src={project.image.src}
-                  alt={t.projects.imageAlt.replace("{title}", content.title)}
-                  width={project.image.width}
-                  height={project.image.height}
-                  priority={priority}
-                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 899px) calc(100vw - 64px), 608px"
-                  className="project-media-img"
-                />
-              </div>
-              <span aria-hidden="true" className="project-plate-cue">
-                <span>{plateCue}</span>
-                <ArrowUpRight aria-hidden="true" size={13} />
-              </span>
+          <div className="project-plate-inner">
+            <div className="project-plate-media">
+              <Image
+                src={project.image.src}
+                alt={t.projects.imageAlt.replace("{title}", content.title)}
+                width={project.image.width}
+                height={project.image.height}
+                priority={priority}
+                sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 899px) calc(100vw - 64px), 608px"
+                className="project-media-img"
+              />
             </div>
-          ) : project.brandCover ? (
-            <ProjectCover brand={project.brandCover} cue={plateCue} />
-          ) : null}
+            <span aria-hidden="true" className="project-plate-cue">
+              <span>{plateCue}</span>
+              <ArrowUpRight aria-hidden="true" size={13} />
+            </span>
+          </div>
         </a>
       </div>
 
@@ -81,11 +76,13 @@ export function ProjectCard({
           ))}
         </ul>
 
-        <ul className="project-technologies">
-          {project.technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
+        <div className="project-technologies-wrap">
+          <ul className="project-technologies">
+            {project.technologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        </div>
 
         <div className="project-footer">
           <div className="project-links">

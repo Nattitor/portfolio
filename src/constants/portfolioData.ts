@@ -12,8 +12,7 @@ export interface Project {
   technologies: string[];
   liveUrl: string;
   repoUrl: string;
-  image?: ProjectImage;
-  brandCover?: "augma";
+  image: ProjectImage;
 }
 
 export const portfolioData = {
@@ -56,7 +55,11 @@ export const portfolioData = {
       technologies: ["React", "Vite", "Tailwind CSS", "JavaScript"],
       liveUrl: "https://augma-project.nattitor.workers.dev",
       repoUrl: "https://github.com/Nattitor/augma-project",
-      brandCover: "augma",
+      image: {
+        src: "/images/projects/augma-preview.webp",
+        width: 1280,
+        height: 800,
+      },
     },
   ] satisfies Project[],
 };

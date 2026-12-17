@@ -63,8 +63,8 @@ export default async function OpenGraphImage() {
               <svg width="46" height="44" viewBox="38 36 122 116" style={{ display: "block" }}>
                 <path
                   d="M62 50 L92 66 M62 50 L52 84 M52 84 L92 66 M92 66 L146 92 L134 140 L104 118 Z"
-                  stroke="#556085"
-                  strokeWidth="2.5"
+                  stroke="#5d6991"
+                  strokeWidth="3.2"
                   fill="none"
                 />
                 <path
@@ -110,7 +110,7 @@ export default async function OpenGraphImage() {
                 maxWidth: "900px",
               }}
             >
-              Web Developer · React, Next.js, TypeScript &amp; Supabase
+              Web Developer · React, Next.js, Vite &amp; TypeScript
             </div>
           </div>
 

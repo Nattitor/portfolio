@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Freddy Guerra | Web Developer",
-    "description": "Freddy Guerra (@Nattitor), web developer based in Merlo, Buenos Aires. Web apps and dashboards built with Next.js, React, TypeScript and Supabase."
+    "description": "Freddy Guerra (@Nattitor), web developer based in Merlo, Buenos Aires. Web apps and dashboards built with Next.js, React, Vite, TypeScript, and server-backed data."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -19,7 +19,7 @@
     "switchToSpanish": "Cambiar a español"
   },
   "hero": {
-    "statement": "Web developer based in Buenos Aires. I build data-backed applications and dashboards with React, Next.js, TypeScript, and Supabase—caring equally about data architecture and interface craft.",
+    "statement": "Web developer based in Buenos Aires. I build data-backed applications and dashboards with React, Next.js, Vite, and TypeScript—caring equally about server architecture and interface craft.",
     "location": "Merlo, Buenos Aires",
     "timezone": "UTC−3",
     "availability": "Available for remote work",
@@ -70,13 +70,13 @@
   },
   "about": {
     "heading": "About",
-    "lead": "I build web interfaces where the data model and visual clarity are designed together.",
-    "body": "My work bridges strict TypeScript structure, Supabase queries, and accessible, responsive components. I'm looking to join a remote product team or collaborate on web applications where execution quality is part of the design.",
+    "lead": "I take web applications from server data modeling and query design through accessible, responsive UI.",
+    "body": "My work connects strict TypeScript, server-side queries in SQLite or Supabase, and accessible components in React, Next.js, and Vite. I'm looking to join a remote product team or collaborate on web applications where execution quality is part of the design.",
     "factsLabel": "Working context",
     "facts": [
       {
-        "label": "Location & overlap",
-        "value": "Merlo, Buenos Aires (UTC−3) · full daily overlap with US East and European mornings"
+        "label": "Time-zone overlap",
+        "value": "UTC−3 · full daily overlap with US East and European mornings"
       },
       {
         "label": "Focus",
@@ -91,7 +91,7 @@
     "principles": [
       {
         "title": "Server-first data queries",
-        "detail": "Server-paginated Supabase queries and authenticated persistence so the browser handles only what each view needs."
+        "detail": "Server-paginated SQLite and Supabase queries with authenticated persistence so the browser handles only what each view needs."
       },
       {
         "title": "Accessible by default",

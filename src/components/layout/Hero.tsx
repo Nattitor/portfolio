@@ -46,11 +46,12 @@ export function Hero() {
 
       <div className="hero-divider-row">
         <div aria-hidden="true" className="hero-divider-track">
+          <span className="hero-meridian-tick hero-meridian-tick-start" />
           <div className="hero-divider">
             <span className="hero-divider-accent" />
             <span className="hero-shooting-star" />
           </div>
-          <span className="hero-meridian-tick" />
+          <span className="hero-meridian-tick hero-meridian-tick-end" />
         </div>
         <LyraMark className="hero-lyra-mark" />
       </div>

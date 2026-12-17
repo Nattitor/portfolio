@@ -31,7 +31,7 @@ test("project technologies and links match audited repo evidence", () => {
   assert.deepEqual(augma.technologies, ["React", "Vite", "Tailwind CSS", "JavaScript"]);
   assert.equal(augma.liveUrl, "https://augma-project.nattitor.workers.dev");
   assert.ok(!augma.liveUrl.includes("augmacore.xyz"));
-  assert.equal(augma.brandCover, "augma");
+  assert.equal(augma.image.src, "/images/projects/augma-preview.webp");
 });
 
 test("Spanish and English dictionaries define complete copy for every project", () => {

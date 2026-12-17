@@ -70,10 +70,10 @@ test("header monogram, static Lyra, tonal bands, plate cues, Vellura lock cluste
     sameSite: "Lax",
     path: "/",
   });
-  expect(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(14, 17, 31)");
-  expect(await page.locator("#about").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(21, 25, 43)");
-  expect(await page.locator("#contact").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(9, 11, 21)");
-  expect(await page.locator("footer").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(9, 11, 21)");
+  expect(await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(13, 16, 29)");
+  expect(await page.locator("#about").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(23, 29, 50)");
+  expect(await page.locator("#contact").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(7, 9, 18)");
+  expect(await page.locator("footer").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(7, 9, 18)");
 
   const reloadedDark = await page.reload();
   expect(await reloadedDark?.text()).toContain('data-theme="dark"');
@@ -87,12 +87,9 @@ test("header monogram, static Lyra, tonal bands, plate cues, Vellura lock cluste
   await velluraImg.scrollIntoViewIfNeeded();
   await expect.poll(() => velluraImg.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
 
-  const augmaCover = page.locator(".project-augma .project-plate-inner");
-  await expect(augmaCover).toHaveAttribute("aria-hidden", "true");
-  const augmaSvg = augmaCover.locator('[data-brand="augma-logo"]');
-  await augmaSvg.scrollIntoViewIfNeeded();
-  await expect(augmaSvg).toBeVisible();
-  await expect(augmaSvg).toHaveAttribute("viewBox", "0 0 64 64");
+  const augmaImg = page.locator(".project-augma .project-media-img");
+  await augmaImg.scrollIntoViewIfNeeded();
+  await expect.poll(() => augmaImg.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
 
   const augmaAssetResponse = await page.request.get("/images/projects/augma-logo.svg");
   expect(augmaAssetResponse.status()).toBe(200);

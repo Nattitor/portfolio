@@ -80,23 +80,11 @@ test("Spanish SSR, keyboard navigation, projects, OG image and production securi
   await expect(page.locator('a[href="#"]')).toHaveCount(0);
 
   const images = page.locator("#projects img");
-  await expect(images).toHaveCount(2);
+  await expect(images).toHaveCount(3);
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0)).toBe(true);
   }
-
-  const augmaSvg = page.locator('.project-augma [data-brand="augma-logo"]');
-  await augmaSvg.scrollIntoViewIfNeeded();
-  await expect(augmaSvg).toBeVisible();
-  const augmaColors = await augmaSvg.evaluate((svg) => ({
-    bg: getComputedStyle(svg.parentElement!).backgroundColor,
-    stroke: getComputedStyle(svg).stroke,
-  }));
-  expect(augmaColors).toEqual({
-    bg: "rgb(71, 166, 255)",
-    stroke: "rgb(6, 11, 20)",
-  });
 
   for (const link of await page.locator('a[target="_blank"]').all()) {
     await expect(link).toHaveAttribute("rel", /noopener/);
@@ -340,5 +328,5 @@ test("reduced motion keeps scroll-behavior auto and suppresses spatial motion wi
   await page.locator(".project-vellura .project-plate-link").hover();
   await expect(page.locator(".project-vellura img")).toHaveCSS("transform", "none");
   await page.locator(".project-augma .project-plate-link").hover();
-  await expect(page.locator('.project-augma [data-brand="augma-logo"]')).toHaveCSS("transform", "none");
+  await expect(page.locator(".project-augma img")).toHaveCSS("transform", "none");
 });

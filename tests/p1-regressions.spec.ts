@@ -68,7 +68,7 @@ for (const width of [320, 768, 1440]) {
           expect(await article.locator(".project-technologies li").first().evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
         }
 
-        for (const selector of [".project-dashboard", ".project-vellura"]) {
+        for (const selector of [".project-dashboard", ".project-vellura", ".project-augma"]) {
           const card = page.locator(selector);
           const image = card.locator(".project-media-img");
           await image.scrollIntoViewIfNeeded();
@@ -79,24 +79,14 @@ for (const width of [320, 768, 1440]) {
           await expect(image).toHaveAttribute("height", "800");
         }
 
-        const augma = page.locator(".project-augma");
-        const augmaStage = augma.locator(".project-cover-augma");
-        await augmaStage.scrollIntoViewIfNeeded();
-        const stageBox = await augmaStage.boundingBox();
-        const augmaCueBox = await augma.locator(".project-plate-cue").boundingBox();
-        expect(augmaCueBox!.y).toBeGreaterThanOrEqual(stageBox!.y + stageBox!.height - 1);
-        const augmaColors = await augma.locator('[data-brand="augma-logo"]').evaluate((svg) => ({
-          bg: getComputedStyle(svg.parentElement!).backgroundColor,
-          stroke: getComputedStyle(svg).stroke,
-        }));
-        expect(augmaColors).toEqual({
-          bg: "rgb(71, 166, 255)",
-          stroke: "rgb(6, 11, 20)",
-        });
-        await expect(augma.locator(".project-note")).toHaveCount(0);
-
+        await expect(page.locator(".project-augma .project-note")).toHaveCount(0);
         await expect(page.locator(".project-vellura .project-plate-inner")).not.toContainText(/Lámina 02|Plate 02|Requiere iniciar sesión|Sign-in required/);
         await expect(page.locator(".project-vellura .project-gated-cluster .project-note")).toBeVisible();
+
+        if (width === 768) {
+          const topLinkHeight = await page.locator(".footer-top-link").evaluate((el) => el.getBoundingClientRect().height);
+          expect(topLinkHeight).toBeLessThanOrEqual(48);
+        }
       }
     });
   }
