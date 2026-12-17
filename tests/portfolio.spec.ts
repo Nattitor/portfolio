@@ -3,12 +3,15 @@ import AxeBuilder from "@axe-core/playwright";
 
 const email = "Ryufg.100@gmail.com";
 const projects = ["Nattitor Analytics Dashboard", "Vellura"];
-const contactStatus = (page: Page) => page.locator("#contact [role='status']");
+const contactStatus = (page: Page) => page.locator("#contact [role='status'], #contact [role='alert']");
 
 async function switchToEnglish(page: Page) {
-  const languageButton = page.locator("header button[aria-label='Switch to English']:visible");
-  await languageButton.click();
+  const toggleButton = page.locator('header [data-control="lang-toggle"]');
+  await expect(toggleButton).toHaveText("EN");
+  await toggleButton.click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(toggleButton).toHaveText("ES");
+  expect(new URL(page.url()).searchParams.get("lang")).toBe("en");
 }
 
 test("Spanish SSR, keyboard navigation, projects, OG image and production security headers", async ({ page }) => {
@@ -23,6 +26,7 @@ test("Spanish SSR, keyboard navigation, projects, OG image and production securi
   expect(response?.status()).toBe(200);
   expect(await response?.text()).toContain('<html lang="es"');
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page).toHaveTitle("Freddy Guerra | Desarrollador web");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Freddy Guerra");
 
@@ -76,6 +80,9 @@ test("Spanish SSR, keyboard navigation, projects, OG image and production securi
   expect(csp).toMatch(/frame-ancestors\s+'none'/);
   const scriptPolicy = csp.split(";").find((directive) => directive.trim().startsWith("script-src"));
   expect(scriptPolicy).not.toMatch(/unsafe-inline|unsafe-eval/);
+  const stylePolicy = csp.split(";").find((directive) => directive.trim().startsWith("style-src"));
+  expect(stylePolicy).toMatch(/nonce-/);
+  expect(stylePolicy).not.toMatch(/unsafe-inline/);
 
   const secondResponse = await page.request.get("/");
   expect(secondResponse.headers()["content-security-policy"]).not.toBe(csp);
@@ -97,8 +104,12 @@ test("URL-addressable English SSR and cookie persistence", async ({ page, contex
 
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.locator("header button[aria-label='Cambiar a español']:visible").click();
+  const toggleButton = page.locator('header [data-control="lang-toggle"]');
+  await expect(toggleButton).toHaveText("ES");
+  await toggleButton.click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(toggleButton).toHaveText("EN");
+  expect(new URL(page.url()).searchParams.has("lang")).toBe(false);
 });
 
 test("language toggle stays clickable after scrolling without focus workaround", async ({ page, context }) => {
@@ -110,8 +121,8 @@ test("language toggle stays clickable after scrolling without focus workaround",
     sameSite: "Lax",
     path: "/",
   });
-  await expect(page.getByRole("link", { name: /GitHub/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /LinkedIn/ })).toBeVisible();
+  await expect(page.locator("#contact").getByRole("link", { name: /GitHub/ })).toBeVisible();
+  await expect(page.locator("#contact").getByRole("link", { name: /LinkedIn/ })).toBeVisible();
   const reloaded = await page.reload();
   expect(await reloaded?.text()).toContain('<html lang="en"');
 });
@@ -131,7 +142,7 @@ for (const language of ["es", "en"] as const) {
       value: { writeText: async (text: string) => { document.documentElement.dataset.copied = text; } },
     }));
     await copy.click();
-    await expect(contactStatus(page)).toHaveText(statusSuccess);
+    await expect(page.locator("#contact [role='status']")).toHaveText(statusSuccess);
     await expect(page.getByRole("button", { name: successLabel, exact: true })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-copied", email);
 
@@ -140,21 +151,21 @@ for (const language of ["es", "en"] as const) {
       document.execCommand = () => true;
     });
     await page.getByRole("button", { name: new RegExp(language === "es" ? "Copiar correo|Correo copiado" : "Copy email|Email copied") }).click();
-    await expect(contactStatus(page)).toHaveText(statusSuccess);
+    await expect(page.locator("#contact [role='status']")).toHaveText(statusSuccess);
 
     await page.evaluate(() => { document.execCommand = () => false; });
     await page.getByRole("button", { name: new RegExp(language === "es" ? "Copiar correo|Correo copiado" : "Copy email|Email copied") }).click();
-    await expect(contactStatus(page)).toHaveText(failure);
+    await expect(page.locator("#contact [role='alert']")).toHaveText(failure);
     await expect(page.getByText(email, { exact: true })).toBeVisible();
     await expect(page.locator("textarea")).toHaveCount(0);
 
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
     await copy.click();
-    await expect(contactStatus(page)).toHaveText(failure);
+    await expect(page.locator("#contact [role='alert']")).toHaveText(failure);
 
     await page.evaluate(() => { document.execCommand = () => true; });
     await copy.click();
-    await expect(contactStatus(page)).toHaveText(statusSuccess);
+    await expect(page.locator("#contact [role='status']")).toHaveText(statusSuccess);
     await expect(contactStatus(page)).toHaveText("", { timeout: 4_000 });
   });
 }
@@ -193,10 +204,14 @@ test("pending clipboard requests sync accessible button label without trapping f
   await expect(copiedButton).toHaveAttribute("aria-disabled", "false");
 });
 
-test("invalid language cookie, crawler metadata and missing route", async ({ page, context, baseURL }) => {
-  await context.addCookies([{ name: "portfolio-lang", value: "fr", url: baseURL! }]);
+test("invalid language and theme cookies, crawler metadata and missing route", async ({ page, context, baseURL }) => {
+  await context.addCookies([
+    { name: "portfolio-lang", value: "fr", url: baseURL! },
+    { name: "portfolio-theme", value: "sepia", url: baseURL! },
+  ]);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
 
   const robots = await page.request.get("/robots.txt");
   expect(robots.status()).toBe(200);
@@ -210,7 +225,7 @@ test("invalid language cookie, crawler metadata and missing route", async ({ pag
 
 for (const width of [320, 390, 768, 1440]) {
   for (const language of ["es", "en"] as const) {
-    test(`responsive layout, >=12px typography and touch targets at ${width}px (${language})`, async ({ page }) => {
+    test(`responsive layout, >=12px typography, touch targets and WCAG AA across light and dark at ${width}px (${language})`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(language === "en" ? "/?lang=en" : "/");
 
@@ -243,19 +258,25 @@ for (const width of [320, 390, 768, 1440]) {
       }
 
       if (width === 390 || width === 1440) {
-        const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-        expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+        const lightResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(lightResults.violations, JSON.stringify(lightResults.violations, null, 2)).toEqual([]);
+
+        await page.locator('header [data-control="theme-toggle"]').click();
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+        const darkResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+        expect(darkResults.violations, JSON.stringify(darkResults.violations, null, 2)).toEqual([]);
       }
     });
   }
 }
 
-test("200% text scaling maintains zero horizontal overflow on mobile and desktop", async ({ page }) => {
+test("200% text scaling maintains zero horizontal overflow and unsticks tall header on mobile and desktop", async ({ page }) => {
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.evaluate(() => { document.documentElement.style.fontSize = "32px"; });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect.poll(() => page.locator("header.site-header").evaluate((el) => getComputedStyle(el).position)).toBe("static");
   }
 });
 
@@ -264,7 +285,8 @@ test("reduced motion keeps scroll-behavior auto and suppresses spatial motion wi
   await page.goto("/");
   expect(await page.locator("html").evaluate((node) => getComputedStyle(node).scrollBehavior)).toBe("auto");
   await expect(page.locator(".hero-divider-accent")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".hero-shooting-star")).toHaveCSS("animation-name", "none");
   expect(await page.locator(".button-primary").first().evaluate((node) => getComputedStyle(node).transitionDuration)).not.toBe("0s");
-  await page.locator(".project-dashboard").hover();
+  await page.locator(".project-dashboard .project-plate-link").hover();
   await expect(page.locator(".project-dashboard img")).toHaveCSS("transform", "none");
 });
