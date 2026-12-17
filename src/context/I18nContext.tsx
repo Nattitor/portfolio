@@ -29,12 +29,18 @@ export function I18nProvider({ children, initialLanguage }: {
       document.querySelector(selector)?.setAttribute("content", description);
     }
     document.querySelector('meta[property="og:locale"]')?.setAttribute("content", nextLanguage === "es" ? "es_AR" : "en_US");
-    document.cookie = `${languageCookie}=${nextLanguage}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    try {
+      document.cookie = `${languageCookie}=${nextLanguage}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`;
 
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.set("lang", nextLanguage);
-      window.history.replaceState(null, "", url.toString());
+      const url = new URL(window.location.href);
+      if (nextLanguage === "en") {
+        url.searchParams.set("lang", "en");
+      } else {
+        url.searchParams.delete("lang");
+      }
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      /* Ignore blocked cookie or history updates in restricted contexts. */
     }
   }, []);
 
