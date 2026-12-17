@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown, Mail, MapPin } from "lucide-react";
+import { CelestialArc } from "@/components/ui/CelestialArc";
 import { LyraMark } from "@/components/ui/LyraMark";
 import { portfolioData } from "@/constants/portfolioData";
 import { useI18n } from "@/context/I18nContext";
@@ -9,8 +10,10 @@ export function Hero() {
   const { t } = useI18n();
 
   return (
-    <section id="home" aria-labelledby="home-heading" className="page-width hero-section">
-      <div className="hero-grid">
+    <section id="home" aria-labelledby="home-heading" className="hero-band">
+      <CelestialArc variant="hero" />
+      <div className="page-width hero-section">
+        <div className="hero-grid">
         <div className="hero-identity">
           <h1 id="home-heading" className="hero-name">
             {portfolioData.profile.name}
@@ -54,6 +57,7 @@ export function Hero() {
           <span className="hero-meridian-tick hero-meridian-tick-end" />
         </div>
         <LyraMark className="hero-lyra-mark" />
+      </div>
       </div>
     </section>
   );
